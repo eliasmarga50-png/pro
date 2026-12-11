@@ -1,0 +1,22 @@
+{
+  "name": "iqub-platform-backend",
+  "version": "1.0.0",
+  "description": "Centralized Node.js and Express.js Modular Monolith REST API for the Digital Ethiopian Iqub Platform",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "jest --runInBand",
+    "lint": "eslint src tests",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\"",
+    "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\""
+  },
+  "keywords": [
+    "iqub",
+    "ethiopia",
+    "express",
+    "mongodb",
+    "redis"
+  ],
+  "license": "ISC"
+}
