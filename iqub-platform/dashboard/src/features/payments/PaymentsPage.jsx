@@ -7,6 +7,7 @@ import EmptyState from '../../components/ui/EmptyState';
 import ErrorState from '../../components/ui/ErrorState';
 import LoadingState from '../../components/ui/LoadingState';
 import StatusBadge from '../../components/ui/StatusBadge';
+import WebhookLogsSection from './WebhookLogsSection';
 
 const PROVIDERS = [
   { value: 'ALL', label: 'All Providers' },
@@ -17,6 +18,7 @@ const PROVIDERS = [
 export default function PaymentsPage() {
   const [provider, setProvider] = useState('ALL');
   const [transactions, setTransactions] = useState([]);
+  const [webhookLogs, setWebhookLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -26,6 +28,7 @@ export default function PaymentsPage() {
     try {
       const data = await fetchReconciliation({ provider });
       setTransactions(data.transactions || []);
+      setWebhookLogs(data.webhookLogs || []);
     } catch (err) {
       setError(err?.message || 'Unable to load payment transactions.');
     } finally {
@@ -103,6 +106,8 @@ export default function PaymentsPage() {
           />
         )}
       </Card>
+
+      {!loading && !error && <WebhookLogsSection logs={webhookLogs} />}
     </div>
   );
 }
