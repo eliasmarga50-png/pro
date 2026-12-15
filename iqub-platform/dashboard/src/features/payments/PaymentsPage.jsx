@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { fetchReconciliation } from '../../api/payments';
+import { fetchReconciliation, retryPayout } from '../../api/payments';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import DataTable from '../../components/ui/DataTable';
@@ -23,6 +23,9 @@ export default function PaymentsPage() {
   const [retryPayouts, setRetryPayouts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [retryingId, setRetryingId] = useState(null);
+  const [retryError, setRetryError] = useState('');
+  const [retrySuccess, setRetrySuccess] = useState('');
 
   const loadReconciliation = useCallback(async () => {
     setLoading(true);
@@ -42,6 +45,21 @@ export default function PaymentsPage() {
   useEffect(() => {
     loadReconciliation();
   }, [loadReconciliation]);
+
+  const handleRetryPayout = async (payoutId) => {
+    setRetryingId(payoutId);
+    setRetryError('');
+    setRetrySuccess('');
+    try {
+      await retryPayout(payoutId);
+      setRetrySuccess(`Retry initiated for payout ${payoutId}.`);
+      await loadReconciliation();
+    } catch (err) {
+      setRetryError(err?.message || 'Failed to retry payout.');
+    } finally {
+      setRetryingId(null);
+    }
+  };
 
   const transactionColumns = [
     { key: 'reference', header: 'Reference' },
@@ -110,9 +128,31 @@ export default function PaymentsPage() {
         )}
       </Card>
 
+      {retryError && (
+        <div
+          role="alert"
+          className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-sm text-rose-700"
+        >
+          {retryError}
+        </div>
+      )}
+
+      {retrySuccess && (
+        <div
+          role="status"
+          className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-emerald-800"
+        >
+          {retrySuccess}
+        </div>
+      )}
+
       {!loading && !error && (
         <>
-          <RetryPayoutsSection payouts={retryPayouts} />
+          <RetryPayoutsSection
+            payouts={retryPayouts}
+            retryingId={retryingId}
+            onRetry={handleRetryPayout}
+          />
           <WebhookLogsSection logs={webhookLogs} />
         </>
       )}

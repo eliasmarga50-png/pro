@@ -1,9 +1,14 @@
+import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import DataTable from '../../components/ui/DataTable';
 import EmptyState from '../../components/ui/EmptyState';
 import StatusBadge from '../../components/ui/StatusBadge';
 
-export default function RetryPayoutsSection({ payouts = [] }) {
+export default function RetryPayoutsSection({
+  payouts = [],
+  retryingId = null,
+  onRetry,
+}) {
   const columns = [
     { key: 'recipientName', header: 'Recipient' },
     { key: 'groupName', header: 'Iqub Group' },
@@ -23,6 +28,22 @@ export default function RetryPayoutsSection({ payouts = [] }) {
       key: 'status',
       header: 'Status',
       render: (row) => <StatusBadge status={row.status} />,
+    },
+    {
+      key: 'actions',
+      header: 'Action',
+      render: (row) =>
+        row.status === 'RETRY_PENDING' ? (
+          <Button
+            size="sm"
+            onClick={() => onRetry?.(row.id)}
+            disabled={retryingId === row.id}
+          >
+            {retryingId === row.id ? 'Retrying...' : 'Retry Payout'}
+          </Button>
+        ) : (
+          <span className="text-xs text-slate-400">Completed</span>
+        ),
     },
   ];
 
