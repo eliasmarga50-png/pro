@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { requestOtp } from '../../api/auth';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
+import OtpCodeForm from './OtpCodeForm';
 
 const ETHIOPIAN_PHONE_REGEX = /^(\+251|0)(9|7)\d{8}$/;
 
@@ -91,22 +92,14 @@ export default function LoginPage() {
               </Button>
             </form>
           ) : (
-            <div className="space-y-3">
-              <p className="text-sm text-slate-600">
-                OTP requested. Proceed to enter your verification code.
-              </p>
-              <Button
-                variant="secondary"
-                className="w-full"
-                onClick={() => {
-                  setOtpRequested(false);
-                  setSuccessMessage('');
-                  setError('');
-                }}
-              >
-                Use a different phone number
-              </Button>
-            </div>
+            <OtpCodeForm
+              phone={phone.replace(/\s+/g, '')}
+              onBack={() => {
+                setOtpRequested(false);
+                setSuccessMessage('');
+                setError('');
+              }}
+            />
           )}
         </Card>
       </div>
