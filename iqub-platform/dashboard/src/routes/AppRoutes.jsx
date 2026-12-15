@@ -1,6 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import AdminLayout from '../components/layout/AdminLayout';
-import Card from '../components/ui/Card';
+import OverviewPage from '../features/analytics/OverviewPage';
 import LoginPage from '../features/auth/LoginPage';
 import MfaPage from '../features/auth/MfaPage';
 import DisputesPage from '../features/disputes/DisputesPage';
@@ -8,14 +8,6 @@ import KycQueuePage from '../features/kyc/KycQueuePage';
 import PaymentsPage from '../features/payments/PaymentsPage';
 import NotFoundPage from './NotFoundPage';
 import ProtectedRoute from './ProtectedRoute';
-
-function SectionPlaceholder({ title, description }) {
-  return (
-    <Card title={title} subtitle="Super-Admin Operations">
-      <p className="text-sm text-slate-600">{description}</p>
-    </Card>
-  );
-}
 
 export default function AppRoutes() {
   return (
@@ -25,15 +17,7 @@ export default function AppRoutes() {
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AdminLayout />}>
-          <Route
-            path="/"
-            element={
-              <SectionPlaceholder
-                title="Overview"
-                description="Platform operations overview will load here."
-              />
-            }
-          />
+          <Route path="/" element={<OverviewPage />} />
           <Route path="/kyc" element={<KycQueuePage />} />
           <Route path="/payments" element={<PaymentsPage />} />
           <Route path="/disputes" element={<DisputesPage />} />
