@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { fetchKycQueue } from '../../api/kyc';
+import { fetchKycQueue, updateKycStatus } from '../../api/kyc';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import DataTable from '../../components/ui/DataTable';
@@ -23,6 +23,9 @@ export default function KycQueuePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [actionLoading, setActionLoading] = useState(false);
+  const [actionError, setActionError] = useState('');
+  const [actionSuccess, setActionSuccess] = useState('');
 
   const loadQueue = useCallback(async () => {
     setLoading(true);
@@ -43,6 +46,22 @@ export default function KycQueuePage() {
   useEffect(() => {
     loadQueue();
   }, [loadQueue]);
+
+  const handleApprove = async (userId) => {
+    setActionLoading(true);
+    setActionError('');
+    setActionSuccess('');
+    try {
+      await updateKycStatus(userId, { status: 'APPROVED' });
+      setActionSuccess('KYC submission approved.');
+      setSelectedUserId(null);
+      await loadQueue();
+    } catch (err) {
+      setActionError(err?.message || 'Failed to approve KYC submission.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
 
   const columns = [
     { key: 'fullName', header: 'Applicant' },
@@ -82,6 +101,24 @@ export default function KycQueuePage() {
 
   return (
     <div className="space-y-6">
+      {actionError && (
+        <div
+          role="alert"
+          className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-sm text-rose-700"
+        >
+          {actionError}
+        </div>
+      )}
+
+      {actionSuccess && (
+        <div
+          role="status"
+          className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-emerald-800"
+        >
+          {actionSuccess}
+        </div>
+      )}
+
       <Card
         title="KYC Verification Queue"
         subtitle="Review member identity submissions"
@@ -143,6 +180,16 @@ export default function KycQueuePage() {
         <KycDetailPanel
           applicant={selectedApplicant}
           onClose={() => setSelectedUserId(null)}
+          footerActions={
+            selectedApplicant.status === 'PENDING' && (
+              <Button
+                onClick={() => handleApprove(selectedApplicant.userId)}
+                disabled={actionLoading}
+              >
+                {actionLoading ? 'Approving...' : 'Approve KYC'}
+              </Button>
+            )
+          }
         />
       )}
     </div>
