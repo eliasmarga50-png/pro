@@ -1,6 +1,7 @@
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import StatusBadge from '../../components/ui/StatusBadge';
+import SignedIdPreview from './SignedIdPreview';
 
 export default function KycDetailPanel({
   applicant,
@@ -62,6 +63,10 @@ export default function KycDetailPanel({
           {applicant.rejectionReason}
         </div>
       )}
+
+      <div className="mt-5">
+        <SignedIdPreview userId={applicant.userId} />
+      </div>
 
       {children && <div className="mt-5">{children}</div>}
 
