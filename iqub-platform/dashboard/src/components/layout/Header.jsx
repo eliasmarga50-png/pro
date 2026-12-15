@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 export default function Header({
+  sidebarOpen = false,
   onMenuToggle,
   adminLabel = 'Super Admin',
   onLogout,
@@ -15,6 +16,8 @@ export default function Header({
             type="button"
             onClick={onMenuToggle}
             aria-label="Toggle navigation menu"
+            aria-expanded={sidebarOpen}
+            aria-controls="admin-sidebar"
             className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           >
             <svg

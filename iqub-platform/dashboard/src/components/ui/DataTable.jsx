@@ -29,10 +29,21 @@ export default function DataTable({
             return (
               <tr
                 key={key}
+                tabIndex={onRowClick ? 0 : undefined}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
+                onKeyDown={
+                  onRowClick
+                    ? (event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          onRowClick(row);
+                        }
+                      }
+                    : undefined
+                }
                 className={
                   onRowClick
-                    ? 'hover:bg-slate-50 cursor-pointer transition-colors'
+                    ? 'hover:bg-slate-50 cursor-pointer transition-colors focus:outline-none focus:bg-emerald-50/60 focus:ring-2 focus:ring-inset focus:ring-emerald-500'
                     : 'hover:bg-slate-50/50'
                 }
               >
