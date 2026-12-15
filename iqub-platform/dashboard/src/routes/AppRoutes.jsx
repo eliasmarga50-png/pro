@@ -3,6 +3,7 @@ import AdminLayout from '../components/layout/AdminLayout';
 import Card from '../components/ui/Card';
 import LoginPage from '../features/auth/LoginPage';
 import MfaPage from '../features/auth/MfaPage';
+import DisputesPage from '../features/disputes/DisputesPage';
 import KycQueuePage from '../features/kyc/KycQueuePage';
 import PaymentsPage from '../features/payments/PaymentsPage';
 import NotFoundPage from './NotFoundPage';
@@ -35,15 +36,7 @@ export default function AppRoutes() {
           />
           <Route path="/kyc" element={<KycQueuePage />} />
           <Route path="/payments" element={<PaymentsPage />} />
-          <Route
-            path="/disputes"
-            element={
-              <SectionPlaceholder
-                title="Disputes"
-                description="Member and payout disputes will load here."
-              />
-            }
-          />
+          <Route path="/disputes" element={<DisputesPage />} />
         </Route>
       </Route>
 
