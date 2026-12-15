@@ -10,9 +10,10 @@ const NAV_ITEMS = [
 export default function Sidebar({ isOpen = false, onClose }) {
   return (
     <aside
+      id="admin-sidebar"
       aria-label="Primary sidebar navigation"
       className={`${
-        isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
       } fixed lg:static inset-y-0 left-0 z-30 w-64 bg-slate-900 text-slate-100 flex flex-col transition-transform duration-200 ease-in-out`}
     >
       <div className="h-16 flex items-center justify-between px-6 border-b border-slate-800">

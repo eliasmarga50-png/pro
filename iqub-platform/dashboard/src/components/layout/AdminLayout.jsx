@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../features/auth/AuthContext';
 import Header from './Header';
@@ -9,6 +9,17 @@ export default function AdminLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (!sidebarOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setSidebarOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [sidebarOpen]);
+
   const handleLogout = () => {
     logout();
     navigate('/login', { replace: true });
@@ -16,14 +27,26 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex">
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-20 bg-slate-900/50 lg:hidden"
+          aria-hidden="true"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="flex-1 flex flex-col min-w-0">
         <Header
+          sidebarOpen={sidebarOpen}
           onMenuToggle={() => setSidebarOpen((prev) => !prev)}
           adminLabel={user?.fullName || 'Super Admin'}
           onLogout={handleLogout}
         />
-        <main id="main-content" className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto focus:outline-none"
+        >
           <Outlet />
         </main>
       </div>
