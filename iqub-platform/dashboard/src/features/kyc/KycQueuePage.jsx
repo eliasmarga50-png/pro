@@ -8,6 +8,7 @@ import ErrorState from '../../components/ui/ErrorState';
 import LoadingState from '../../components/ui/LoadingState';
 import StatusBadge from '../../components/ui/StatusBadge';
 import KycDetailPanel from './KycDetailPanel';
+import RejectKycModal from './RejectKycModal';
 
 const STATUS_OPTIONS = [
   { value: 'PENDING', label: 'Pending' },
@@ -26,6 +27,7 @@ export default function KycQueuePage() {
   const [actionLoading, setActionLoading] = useState(false);
   const [actionError, setActionError] = useState('');
   const [actionSuccess, setActionSuccess] = useState('');
+  const [rejectModalOpen, setRejectModalOpen] = useState(false);
 
   const loadQueue = useCallback(async () => {
     setLoading(true);
@@ -58,6 +60,27 @@ export default function KycQueuePage() {
       await loadQueue();
     } catch (err) {
       setActionError(err?.message || 'Failed to approve KYC submission.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleReject = async (reason) => {
+    if (!selectedApplicant) return;
+    setActionLoading(true);
+    setActionError('');
+    setActionSuccess('');
+    try {
+      await updateKycStatus(selectedApplicant.userId, {
+        status: 'REJECTED',
+        reason,
+      });
+      setActionSuccess('KYC submission rejected.');
+      setRejectModalOpen(false);
+      setSelectedUserId(null);
+      await loadQueue();
+    } catch (err) {
+      setActionError(err?.message || 'Failed to reject KYC submission.');
     } finally {
       setActionLoading(false);
     }
@@ -182,16 +205,33 @@ export default function KycQueuePage() {
           onClose={() => setSelectedUserId(null)}
           footerActions={
             selectedApplicant.status === 'PENDING' && (
-              <Button
-                onClick={() => handleApprove(selectedApplicant.userId)}
-                disabled={actionLoading}
-              >
-                {actionLoading ? 'Approving...' : 'Approve KYC'}
-              </Button>
+              <>
+                <Button
+                  onClick={() => handleApprove(selectedApplicant.userId)}
+                  disabled={actionLoading}
+                >
+                  {actionLoading ? 'Approving...' : 'Approve KYC'}
+                </Button>
+                <Button
+                  variant="danger"
+                  onClick={() => setRejectModalOpen(true)}
+                  disabled={actionLoading}
+                >
+                  Reject KYC
+                </Button>
+              </>
             )
           }
         />
       )}
+
+      <RejectKycModal
+        isOpen={rejectModalOpen}
+        applicantName={selectedApplicant?.fullName}
+        loading={actionLoading}
+        onClose={() => setRejectModalOpen(false)}
+        onConfirm={handleReject}
+      />
     </div>
   );
 }
