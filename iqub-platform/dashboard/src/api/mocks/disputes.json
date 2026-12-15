@@ -1,0 +1,67 @@
+{
+  "disputes": [
+    {
+      "id": "dsp_301",
+      "groupName": "Bole Savers Circle",
+      "reporterName": "Meron Alemu",
+      "category": "PAYOUT_DELAY",
+      "status": "OPEN",
+      "amountEtb": 25000,
+      "createdAt": "2026-12-14T08:40:00Z",
+      "summary": "Scheduled cycle payout has not settled after Chapa transfer timeout.",
+      "notes": [
+        "Member submitted ticket via app",
+        "Matched against payout_701 in reconciliation queue"
+      ]
+    },
+    {
+      "id": "dsp_302",
+      "groupName": "Addis Tech Iqub",
+      "reporterName": "Samuel Teshome",
+      "category": "CONTRIBUTION_MISMATCH",
+      "status": "UNDER_REVIEW",
+      "amountEtb": 2500,
+      "createdAt": "2026-12-13T16:10:00Z",
+      "summary": "Contribution debited via Telebirr but cycle ledger remained pending.",
+      "notes": [
+        "Telebirr reference verified in webhook log"
+      ]
+    },
+    {
+      "id": "dsp_303",
+      "groupName": "Piassa Family Iqub",
+      "reporterName": "Rahel Mekonnen",
+      "category": "MEMBER_REMOVAL",
+      "status": "RESOLVED",
+      "amountEtb": 5000,
+      "createdAt": "2026-12-11T12:00:00Z",
+      "summary": "Disputed late-contribution penalty waived by group administrator.",
+      "notes": [
+        "Confirmed mutual agreement between member and group admin"
+      ]
+    }
+  ],
+  "analytics": {
+    "stats": {
+      "activeIqubGroups": 142,
+      "pendingKycCount": 18,
+      "dailyVolumeEtb": 485000,
+      "retryPendingPayouts": 2,
+      "openDisputes": 4
+    },
+    "dailyVolumeSeries": [
+      { "day": "Mon", "chapa": 62000, "telebirr": 48000 },
+      { "day": "Tue", "chapa": 75000, "telebirr": 54000 },
+      { "day": "Wed", "chapa": 58000, "telebirr": 63000 },
+      { "day": "Thu", "chapa": 84000, "telebirr": 71000 },
+      { "day": "Fri", "chapa": 92000, "telebirr": 78000 },
+      { "day": "Sat", "chapa": 68000, "telebirr": 59000 },
+      { "day": "Sun", "chapa": 51000, "telebirr": 44000 }
+    ],
+    "kycBreakdown": [
+      { "label": "Approved", "count": 312, "color": "#059669" },
+      { "label": "Pending", "count": 18, "color": "#d97706" },
+      { "label": "Rejected", "count": 24, "color": "#e11d48" }
+    ]
+  }
+}
