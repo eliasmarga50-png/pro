@@ -1,17 +1,24 @@
 import { useState } from 'react';
+import { Navigate } from 'react-router-dom';
 import { requestOtp } from '../../api/auth';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
+import { useAuth } from './AuthContext';
 import OtpCodeForm from './OtpCodeForm';
 
 const ETHIOPIAN_PHONE_REGEX = /^(\+251|0)(9|7)\d{8}$/;
 
 export default function LoginPage() {
+  const { isAuthorizedAdmin, sessionExpired } = useAuth();
   const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [otpRequested, setOtpRequested] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
+
+  if (isAuthorizedAdmin) {
+    return <Navigate to="/" replace />;
+  }
 
   const handleRequestOtp = async (event) => {
     event.preventDefault();
@@ -46,6 +53,15 @@ export default function LoginPage() {
           title="Super-Admin Sign In"
           subtitle="Digital Ethiopian Iqub — RB4 Admin Portal"
         >
+          {sessionExpired && !error && (
+            <div
+              role="alert"
+              className="mb-4 p-3 rounded-lg bg-amber-50 border border-amber-200 text-sm text-amber-800"
+            >
+              Your session expired. Please sign in again.
+            </div>
+          )}
+
           {error && (
             <div
               role="alert"

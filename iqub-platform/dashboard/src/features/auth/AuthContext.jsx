@@ -1,5 +1,9 @@
-import { createContext, useCallback, useContext, useState } from 'react';
-import { clearAccessToken, setAccessToken } from '../../api/client';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import {
+  clearAccessToken,
+  setAccessToken,
+  setOnUnauthorized,
+} from '../../api/client';
 
 const AuthContext = createContext(null);
 
@@ -29,6 +33,13 @@ export function AuthProvider({ children }) {
     setMfaVerified(false);
     setSessionExpired(expired);
   }, []);
+
+  useEffect(() => {
+    setOnUnauthorized(() => {
+      logout({ expired: true });
+    });
+    return () => setOnUnauthorized(null);
+  }, [logout]);
 
   const isSuperAdmin = user?.role === 'SUPER_ADMIN';
   const isAuthorizedAdmin = Boolean(token && isSuperAdmin && mfaVerified);
