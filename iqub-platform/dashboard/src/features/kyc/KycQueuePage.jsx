@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { fetchKycQueue } from '../../api/kyc';
+import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import DataTable from '../../components/ui/DataTable';
 import EmptyState from '../../components/ui/EmptyState';
 import ErrorState from '../../components/ui/ErrorState';
 import LoadingState from '../../components/ui/LoadingState';
 import StatusBadge from '../../components/ui/StatusBadge';
+import KycDetailPanel from './KycDetailPanel';
 
 const STATUS_OPTIONS = [
   { value: 'PENDING', label: 'Pending' },
@@ -16,6 +18,7 @@ const STATUS_OPTIONS = [
 
 export default function KycQueuePage() {
   const [items, setItems] = useState([]);
+  const [selectedUserId, setSelectedUserId] = useState(null);
   const [statusFilter, setStatusFilter] = useState('PENDING');
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -56,7 +59,26 @@ export default function KycQueuePage() {
       header: 'Submitted',
       render: (row) => new Date(row.submittedAt).toLocaleDateString(),
     },
+    {
+      key: 'actions',
+      header: 'Action',
+      render: (row) => (
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={(event) => {
+            event.stopPropagation();
+            setSelectedUserId(row.userId);
+          }}
+        >
+          Inspect
+        </Button>
+      ),
+    },
   ];
+
+  const selectedApplicant =
+    items.find((item) => item.userId === selectedUserId) || null;
 
   return (
     <div className="space-y-6">
@@ -112,9 +134,17 @@ export default function KycQueuePage() {
             rows={items}
             rowKey="userId"
             caption="KYC verification submissions"
+            onRowClick={(row) => setSelectedUserId(row.userId)}
           />
         )}
       </Card>
+
+      {selectedApplicant && (
+        <KycDetailPanel
+          applicant={selectedApplicant}
+          onClose={() => setSelectedUserId(null)}
+        />
+      )}
     </div>
   );
 }
