@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { fetchReconciliation } from '../../api/payments';
+import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import DataTable from '../../components/ui/DataTable';
 import EmptyState from '../../components/ui/EmptyState';
@@ -7,7 +8,14 @@ import ErrorState from '../../components/ui/ErrorState';
 import LoadingState from '../../components/ui/LoadingState';
 import StatusBadge from '../../components/ui/StatusBadge';
 
+const PROVIDERS = [
+  { value: 'ALL', label: 'All Providers' },
+  { value: 'CHAPA', label: 'Chapa' },
+  { value: 'TELEBIRR', label: 'Telebirr' },
+];
+
 export default function PaymentsPage() {
+  const [provider, setProvider] = useState('ALL');
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -16,14 +24,14 @@ export default function PaymentsPage() {
     setLoading(true);
     setError('');
     try {
-      const data = await fetchReconciliation();
+      const data = await fetchReconciliation({ provider });
       setTransactions(data.transactions || []);
     } catch (err) {
       setError(err?.message || 'Unable to load payment transactions.');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [provider]);
 
   useEffect(() => {
     loadReconciliation();
@@ -53,6 +61,26 @@ export default function PaymentsPage() {
 
   return (
     <div className="space-y-6">
+      <div
+        className="flex flex-wrap items-center justify-between gap-3"
+        role="group"
+        aria-label="Filter payments by provider"
+      >
+        <div className="flex flex-wrap gap-2">
+          {PROVIDERS.map((item) => (
+            <Button
+              key={item.value}
+              size="sm"
+              variant={provider === item.value ? 'primary' : 'secondary'}
+              aria-pressed={provider === item.value}
+              onClick={() => setProvider(item.value)}
+            >
+              {item.label}
+            </Button>
+          ))}
+        </div>
+      </div>
+
       <Card
         title="Payment Transactions"
         subtitle="Chapa and Telebirr contribution and payout ledger"
@@ -64,7 +92,7 @@ export default function PaymentsPage() {
         ) : transactions.length === 0 ? (
           <EmptyState
             title="No transactions found"
-            description="No payment transactions match the selected filter."
+            description="No payment transactions match the selected provider."
           />
         ) : (
           <DataTable
