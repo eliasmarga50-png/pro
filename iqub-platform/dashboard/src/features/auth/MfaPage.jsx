@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import { useAuth } from './AuthContext';
+import { verifyAdminMfaMock } from './mfaVerification';
 
 export default function MfaPage() {
   const { token, isSuperAdmin, mfaVerified, markMfaVerified, logout } = useAuth();
@@ -31,6 +32,10 @@ export default function MfaPage() {
     setLoading(true);
     setError('');
     try {
+      const result = await verifyAdminMfaMock({ code: cleaned });
+      if (!result?.mfaVerified) {
+        throw new Error('MFA verification was not confirmed.');
+      }
       markMfaVerified();
       setSuccessMessage('MFA verified.');
       navigate('/', { replace: true });
