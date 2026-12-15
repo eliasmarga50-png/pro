@@ -3,6 +3,7 @@ import AdminLayout from '../components/layout/AdminLayout';
 import Card from '../components/ui/Card';
 import LoginPage from '../features/auth/LoginPage';
 import MfaPage from '../features/auth/MfaPage';
+import KycQueuePage from '../features/kyc/KycQueuePage';
 import NotFoundPage from './NotFoundPage';
 import ProtectedRoute from './ProtectedRoute';
 
@@ -31,15 +32,7 @@ export default function AppRoutes() {
               />
             }
           />
-          <Route
-            path="/kyc"
-            element={
-              <SectionPlaceholder
-                title="KYC Queue"
-                description="Pending KYC verifications will load here."
-              />
-            }
-          />
+          <Route path="/kyc" element={<KycQueuePage />} />
           <Route
             path="/payments"
             element={
