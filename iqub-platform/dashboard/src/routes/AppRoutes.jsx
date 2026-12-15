@@ -4,6 +4,7 @@ import Card from '../components/ui/Card';
 import LoginPage from '../features/auth/LoginPage';
 import MfaPage from '../features/auth/MfaPage';
 import KycQueuePage from '../features/kyc/KycQueuePage';
+import PaymentsPage from '../features/payments/PaymentsPage';
 import NotFoundPage from './NotFoundPage';
 import ProtectedRoute from './ProtectedRoute';
 
@@ -33,15 +34,7 @@ export default function AppRoutes() {
             }
           />
           <Route path="/kyc" element={<KycQueuePage />} />
-          <Route
-            path="/payments"
-            element={
-              <SectionPlaceholder
-                title="Payments & Webhooks"
-                description="Chapa and Telebirr reconciliation logs will load here."
-              />
-            }
-          />
+          <Route path="/payments" element={<PaymentsPage />} />
           <Route
             path="/disputes"
             element={
