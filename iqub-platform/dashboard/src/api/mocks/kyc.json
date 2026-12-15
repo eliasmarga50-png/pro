@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "userId": "usr_kyc_101",
+      "fullName": "Tigist Haile",
+      "maskedPhone": "+25191***4501",
+      "documentType": "NATIONAL_ID",
+      "documentNumberMasked": "ETH-****-8821",
+      "status": "PENDING",
+      "submittedAt": "2026-12-14T09:15:00Z",
+      "reviewedAt": null,
+      "rejectionReason": null,
+      "idDocumentSignedUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='280' viewBox='0 0 480 280'%3E%3Crect width='480' height='280' rx='16' fill='%23ecfdf5' stroke='%23059669' stroke-width='2'/%3E%3Ctext x='24' y='44' font-family='sans-serif' font-size='18' font-weight='bold' fill='%23065f46'%3ENational ID Preview (Signed URL)%3C/text%3E%3Crect x='24' y='72' width='110' height='130' rx='8' fill='%23d1fae5'/%3E%3Ctext x='154' y='100' font-family='sans-serif' font-size='14' fill='%23064e3b'%3EName: Tigist Haile%3C/text%3E%3Ctext x='154' y='130' font-family='sans-serif' font-size='14' fill='%23064e3b'%3EDoc: ETH-****-8821%3C/text%3E%3Ctext x='154' y='160' font-family='sans-serif' font-size='12' fill='%23047857'%3EEphemeral Signed Preview%3C/text%3E%3C/svg%3E"
+    },
+    {
+      "userId": "usr_kyc_102",
+      "fullName": "Dawit Bekele",
+      "maskedPhone": "+25192***7812",
+      "documentType": "PASSPORT",
+      "documentNumberMasked": "EP-****-3319",
+      "status": "PENDING",
+      "submittedAt": "2026-12-14T11:40:00Z",
+      "reviewedAt": null,
+      "rejectionReason": null,
+      "idDocumentSignedUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='280' viewBox='0 0 480 280'%3E%3Crect width='480' height='280' rx='16' fill='%23eff6ff' stroke='%232563eb' stroke-width='2'/%3E%3Ctext x='24' y='44' font-family='sans-serif' font-size='18' font-weight='bold' fill='%231e3a8a'%3EPassport Preview (Signed URL)%3C/text%3E%3Crect x='24' y='72' width='110' height='130' rx='8' fill='%23dbeafe'/%3E%3Ctext x='154' y='100' font-family='sans-serif' font-size='14' fill='%231e3a8a'%3EName: Dawit Bekele%3C/text%3E%3Ctext x='154' y='130' font-family='sans-serif' font-size='14' fill='%231e3a8a'%3EDoc: EP-****-3319%3C/text%3E%3Ctext x='154' y='160' font-family='sans-serif' font-size='12' fill='%231d4ed8'%3EEphemeral Signed Preview%3C/text%3E%3C/svg%3E"
+    },
+    {
+      "userId": "usr_kyc_103",
+      "fullName": "Hanna Tadesse",
+      "maskedPhone": "+25193***1190",
+      "documentType": "KEBELE_ID",
+      "documentNumberMasked": "KBL-****-0442",
+      "status": "APPROVED",
+      "submittedAt": "2026-12-13T15:05:00Z",
+      "reviewedAt": "2026-12-13T16:20:00Z",
+      "rejectionReason": null,
+      "idDocumentSignedUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='280' viewBox='0 0 480 280'%3E%3Crect width='480' height='280' rx='16' fill='%23f8fafc' stroke='%23475569' stroke-width='2'/%3E%3Ctext x='24' y='44' font-family='sans-serif' font-size='18' font-weight='bold' fill='%230f172a'%3EKebele ID Preview (Signed URL)%3C/text%3E%3Crect x='24' y='72' width='110' height='130' rx='8' fill='%23e2e8f0'/%3E%3Ctext x='154' y='100' font-family='sans-serif' font-size='14' fill='%231e293b'%3EName: Hanna Tadesse%3C/text%3E%3Ctext x='154' y='130' font-family='sans-serif' font-size='14' fill='%231e293b'%3EDoc: KBL-****-0442%3C/text%3E%3C/svg%3E"
+    },
+    {
+      "userId": "usr_kyc_104",
+      "fullName": "Yonas Girma",
+      "maskedPhone": "+25194***6620",
+      "documentType": "NATIONAL_ID",
+      "documentNumberMasked": "ETH-****-7790",
+      "status": "REJECTED",
+      "submittedAt": "2026-12-12T08:30:00Z",
+      "reviewedAt": "2026-12-12T10:12:00Z",
+      "rejectionReason": "Document photo is blurred and unreadable.",
+      "idDocumentSignedUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='280' viewBox='0 0 480 280'%3E%3Crect width='480' height='280' rx='16' fill='%23fff1f2' stroke='%23e11d48' stroke-width='2'/%3E%3Ctext x='24' y='44' font-family='sans-serif' font-size='18' font-weight='bold' fill='%23881337'%3ENational ID Preview (Signed URL)%3C/text%3E%3Crect x='24' y='72' width='110' height='130' rx='8' fill='%23ffe4e6'/%3E%3Ctext x='154' y='100' font-family='sans-serif' font-size='14' fill='%23881337'%3EName: Yonas Girma%3C/text%3E%3Ctext x='154' y='130' font-family='sans-serif' font-size='14' fill='%23881337'%3EDoc: ETH-****-7790%3C/text%3E%3C/svg%3E"
+    }
+  ]
+}
