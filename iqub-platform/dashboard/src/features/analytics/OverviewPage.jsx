@@ -4,6 +4,7 @@ import Card from '../../components/ui/Card';
 import EmptyState from '../../components/ui/EmptyState';
 import ErrorState from '../../components/ui/ErrorState';
 import LoadingState from '../../components/ui/LoadingState';
+import AnalyticsCharts from './AnalyticsCharts';
 
 export default function OverviewPage() {
   const [analytics, setAnalytics] = useState(null);
@@ -94,6 +95,11 @@ export default function OverviewPage() {
           </Card>
         ))}
       </div>
+
+      <AnalyticsCharts
+        dailyVolumeSeries={analytics.dailyVolumeSeries}
+        kycBreakdown={analytics.kycBreakdown}
+      />
     </div>
   );
 }
