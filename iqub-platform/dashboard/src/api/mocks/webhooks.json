@@ -1,0 +1,100 @@
+{
+  "transactions": [
+    {
+      "id": "txn_001",
+      "reference": "CHAPA-20261214-001",
+      "provider": "CHAPA",
+      "type": "CONTRIBUTION",
+      "amountEtb": 2500,
+      "status": "SUCCESS",
+      "groupName": "Addis Tech Iqub",
+      "createdAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "txn_002",
+      "reference": "TELEBIRR-20261214-002",
+      "provider": "TELEBIRR",
+      "type": "CONTRIBUTION",
+      "amountEtb": 5000,
+      "status": "SUCCESS",
+      "groupName": "Merkato Traders Iqub",
+      "createdAt": "2026-12-14T11:05:00Z"
+    },
+    {
+      "id": "txn_003",
+      "reference": "CHAPA-20261214-003",
+      "provider": "CHAPA",
+      "type": "PAYOUT",
+      "amountEtb": 25000,
+      "status": "RETRY_PENDING",
+      "groupName": "Bole Savers Circle",
+      "createdAt": "2026-12-14T12:20:00Z"
+    },
+    {
+      "id": "txn_004",
+      "reference": "TELEBIRR-20261214-004",
+      "provider": "TELEBIRR",
+      "type": "PAYOUT",
+      "amountEtb": 15000,
+      "status": "FAILED",
+      "groupName": "Piassa Family Iqub",
+      "createdAt": "2026-12-14T13:45:00Z"
+    }
+  ],
+  "webhookLogs": [
+    {
+      "id": "wh_901",
+      "provider": "CHAPA",
+      "eventType": "charge.success",
+      "reference": "CHAPA-20261214-001",
+      "httpStatus": 200,
+      "status": "DELIVERED",
+      "attempts": 1,
+      "receivedAt": "2026-12-14T10:15:04Z"
+    },
+    {
+      "id": "wh_902",
+      "provider": "TELEBIRR",
+      "eventType": "payment.completed",
+      "reference": "TELEBIRR-20261214-002",
+      "httpStatus": 200,
+      "status": "DELIVERED",
+      "attempts": 1,
+      "receivedAt": "2026-12-14T11:05:08Z"
+    },
+    {
+      "id": "wh_903",
+      "provider": "CHAPA",
+      "eventType": "transfer.failed",
+      "reference": "CHAPA-20261214-003",
+      "httpStatus": 502,
+      "status": "FAILED",
+      "attempts": 3,
+      "receivedAt": "2026-12-14T12:20:22Z"
+    }
+  ],
+  "retryPendingPayouts": [
+    {
+      "id": "payout_701",
+      "recipientName": "Selamawit Assefa",
+      "groupName": "Bole Savers Circle",
+      "provider": "CHAPA",
+      "amountEtb": 25000,
+      "status": "RETRY_PENDING",
+      "attemptCount": 2,
+      "lastError": "Upstream gateway timeout",
+      "updatedAt": "2026-12-14T12:25:00Z"
+    },
+    {
+      "id": "payout_702",
+      "recipientName": "Bereket Tesfaye",
+      "groupName": "Piassa Family Iqub",
+      "provider": "TELEBIRR",
+      "amountEtb": 15000,
+      "status": "RETRY_PENDING",
+      "attemptCount": 1,
+      "lastError": "Temporary wallet sync failure",
+      "updatedAt": "2026-12-14T13:50:00Z"
+    }
+  ]
+}
