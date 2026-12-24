@@ -24,5 +24,18 @@ the available restore options for the cluster and plan.
 Keep production traffic disconnected from the rehearsal target. Escalate
 any discrepancy to the financial owner before release sign-off.
 
+## Summary comparison
+
+The operator can compare the restored database with an independently recorded
+manifest from the same consistent snapshot. Set `RESTORE_TEST_MONGODB_URI`
+to the isolated test target and run
+`npm run verify:restore -- <manifest.json>` from the backend directory.
+The manifest contains `counts` for cycles, contributions, ledgerEntries,
+payouts and drawResults, plus `ledgerTotals` keyed by entry type with decimal
+strings. The command performs read-only queries.
+
+The summary check supplements record-level reconciliation. It cannot establish
+that individual records or relationships match.
+
 See [Atlas backup options](https://www.mongodb.com/docs/atlas/backup-restore-cluster/)
 and [snapshot restoration](https://www.mongodb.com/docs/atlas/backup/cloud-backup/restore-from-snapshot/).
