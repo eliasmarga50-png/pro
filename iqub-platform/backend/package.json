@@ -11,6 +11,7 @@
     "dev": "node --watch src/server.js",
     "test": "jest --runInBand",
     "build:check": "node scripts/validate-build.js",
+    "smoke:api": "node scripts/smoke-api.js",
     "lint": "eslint src tests",
     "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\"",
     "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\""
