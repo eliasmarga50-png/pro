@@ -13,6 +13,7 @@
     "build:check": "node scripts/validate-build.js",
     "smoke:api": "node scripts/smoke-api.js",
     "smoke:clients": "node scripts/smoke-clients.js",
+    "benchmark:health": "node scripts/benchmark-health.js",
     "verify:restore": "node scripts/verify-restore.js",
     "lint": "eslint src tests",
     "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\"",
