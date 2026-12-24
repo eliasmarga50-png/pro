@@ -27,6 +27,11 @@ repository layout with the team before creating additional projects.
 The smoke command checks API, MongoDB and Redis health. It does not prove
 payment processing, client integration, or backup restoration.
 
+Use `npm run smoke:clients -- <frontend-url> <dashboard-url> <backend-url>`
+to check that both client pages and the backend health endpoint respond.
+This HTTP check does not execute browser code. Verify the clients' actual API
+requests through the agreed browser journeys separately.
+
 ## Deployment rollback
 
 If a release fails validation, stop promotion. For a production regression,
