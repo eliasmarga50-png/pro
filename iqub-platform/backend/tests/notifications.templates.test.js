@@ -1,5 +1,7 @@
-
-const { getSmsTemplate, smsTemplates } = require('../src/modules/notifications/sms.templates');
+const {
+  getSmsTemplate,
+  smsTemplates,
+} = require('../src/modules/notifications/sms.templates');
 
 describe('SMS templates', () => {
   test('provides English, Amharic, and Afaan Oromoo templates', () => {
@@ -32,7 +34,7 @@ describe('SMS templates', () => {
 
   test('throws an error for an unknown template type', () => {
     expect(() => getSmsTemplate('unknownType', 'en')).toThrow(
-      'Unknown SMS template type: unknownType'
+      'Unknown SMS template type: unknownType',
     );
   });
 

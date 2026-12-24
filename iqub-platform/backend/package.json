@@ -3,10 +3,19 @@
   "version": "1.0.0",
   "description": "Centralized Node.js and Express.js Modular Monolith REST API for the Digital Ethiopian Iqub Platform",
   "main": "src/server.js",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "jest --runInBand",
+    "build:check": "node scripts/validate-build.js",
+    "validate:production-env": "node scripts/validate-production-env.js",
+    "smoke:api": "node scripts/smoke-api.js",
+    "smoke:clients": "node scripts/smoke-clients.js",
+    "benchmark:health": "node scripts/benchmark-health.js",
+    "verify:restore": "node scripts/verify-restore.js",
     "lint": "eslint src tests",
     "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\"",
     "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\""
@@ -20,6 +29,7 @@
   ],
   "license": "ISC",
   "dependencies": {
+    "@sentry/node": "^11.29.0",
     "@upstash/redis": "^1.41.1",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",

@@ -3,6 +3,7 @@ const helmet = require('helmet');
 const { createCorsMiddleware } = require('./config/cors');
 const { createHealthRouter } = require('./shared/health.route');
 const { notFoundHandler, errorHandler } = require('./shared/errors');
+const { monitor } = require('./monitoring');
 
 function createApp(options = {}) {
   const app = express();
@@ -18,10 +19,15 @@ function createApp(options = {}) {
     createHealthRouter({
       checkDb: options.checkDb,
       checkRedis: options.checkRedis,
-    })
+      timeoutMs: options.healthTimeoutMs,
+    }),
   );
 
   app.use(notFoundHandler);
+  app.use((err, _req, _res, next) => {
+    if (!err.statusCode || err.statusCode >= 500) monitor.report('API_FAILURE');
+    next(err);
+  });
   app.use(errorHandler);
 
   return app;

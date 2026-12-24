@@ -11,7 +11,13 @@ class AppError extends Error {
 }
 
 function notFoundHandler(req, _res, next) {
-  next(new AppError(404, 'NOT_FOUND', `Route ${req.method} ${req.originalUrl} not found`));
+  next(
+    new AppError(
+      404,
+      'NOT_FOUND',
+      `Route ${req.method} ${req.originalUrl} not found`,
+    ),
+  );
 }
 
 function errorHandler(err, _req, res, _next) {
@@ -28,7 +34,8 @@ function errorHandler(err, _req, res, _next) {
   }
 
   const statusCode = err.statusCode || 500;
-  const code = err.code || (statusCode >= 500 ? 'INTERNAL_SERVER_ERROR' : 'REQUEST_ERROR');
+  const code =
+    err.code || (statusCode >= 500 ? 'INTERNAL_SERVER_ERROR' : 'REQUEST_ERROR');
   const message =
     statusCode >= 500 && process.env.NODE_ENV === 'production'
       ? 'An unexpected internal error occurred'

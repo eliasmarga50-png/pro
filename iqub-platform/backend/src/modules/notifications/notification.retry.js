@@ -1,4 +1,3 @@
-
 class NotificationRetry {
   constructor({
     maxAttempts = 4,
@@ -15,16 +14,13 @@ class NotificationRetry {
       throw new Error('Attempt must be a positive integer');
     }
 
-    return Math.min(
-      this.initialDelayMs * 2 ** (attempt - 1),
-      this.maxDelayMs,
-    );
+    return Math.min(this.initialDelayMs * 2 ** (attempt - 1), this.maxDelayMs);
   }
 
   canRetry(attempt) {
-    return Number.isInteger(attempt) &&
-      attempt >= 1 &&
-      attempt < this.maxAttempts;
+    return (
+      Number.isInteger(attempt) && attempt >= 1 && attempt < this.maxAttempts
+    );
   }
 
   async execute(operation) {

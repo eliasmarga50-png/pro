@@ -1,7 +1,9 @@
 const cors = require('cors');
 const { env } = require('./env');
 
-function createCorsMiddleware(allowedOrigins = [env.FRONTEND_ORIGIN, env.DASHBOARD_ORIGIN]) {
+function createCorsMiddleware(
+  allowedOrigins = [env.FRONTEND_ORIGIN, env.DASHBOARD_ORIGIN],
+) {
   const originSet = new Set(allowedOrigins.filter(Boolean));
 
   return cors({

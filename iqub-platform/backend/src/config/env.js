@@ -7,7 +7,9 @@ const nonEmptyUrl = z.string().url();
 
 const envSchema = z
   .object({
-    NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    NODE_ENV: z
+      .enum(['development', 'test', 'production'])
+      .default('development'),
     PORT: z.coerce.number().int().positive().default(5000),
     FRONTEND_ORIGIN: nonEmptyUrl.default('http://localhost:5173'),
     DASHBOARD_ORIGIN: nonEmptyUrl.default('http://localhost:5174'),
@@ -40,7 +42,10 @@ const envSchema = z
       }
     }
 
-    if (data.UPSTASH_REDIS_REST_URL && !nonEmptyUrl.safeParse(data.UPSTASH_REDIS_REST_URL).success) {
+    if (
+      data.UPSTASH_REDIS_REST_URL &&
+      !nonEmptyUrl.safeParse(data.UPSTASH_REDIS_REST_URL).success
+    ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['UPSTASH_REDIS_REST_URL'],
@@ -58,7 +63,7 @@ function validateEnv(rawEnv = process.env) {
       message: issue.message,
     }));
     const error = new Error(
-      `Invalid environment configuration: ${details.map((d) => `${d.field}: ${d.message}`).join('; ')}`
+      `Invalid environment configuration: ${details.map((d) => `${d.field}: ${d.message}`).join('; ')}`,
     );
     error.details = details;
     throw error;
