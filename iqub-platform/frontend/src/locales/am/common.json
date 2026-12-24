@@ -1,1 +1,168 @@
-{}
+{
+  "app": {
+    "title": "ዲጂታል የኢትዮጵያ እቁብ",
+    "subtitle": "ለሞባይል የተመቻቸ የእቁብ ቁጠባ መድረክ (ETB)",
+    "language": "ቋንቋ"
+  },
+  "nav": {
+    "home": "መነሻ",
+    "login": "በOTP መግቢያ",
+    "kyc": "KYC ማረጋገጫ",
+    "member": "አባል (Abal)",
+    "groupAdmin": "ሰብሳቢ / ጸሐፊ",
+    "logout": "ውጣ"
+  },
+  "actions": {
+    "continue": "ቀጥል",
+    "retry": "እንደገና ሞክር",
+    "cancel": "ሰርዝ",
+    "loading": "በመስራት ላይ...",
+    "submit": "አስገባ",
+    "back": "ተመለስ"
+  },
+  "states": {
+    "loading": "በመጫን ላይ...",
+    "emptyTitle": "እስካሁን ምንም መረጃ የለም",
+    "emptyDescription": "ከባክኤንድ API ጋር ሲገናኝ መረጃ እዚህ ይታያል።",
+    "errorTitle": "ስህተት ተፈጥሯል",
+    "errorDescription": "እባክዎ ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።"
+  },
+  "home": {
+    "title": "እንኳን ወደ ዲጂታል የኢትዮጵያ እቁብ በደህና መጡ",
+    "description": "ባህላዊ የኢትዮጵያ እቁብ ቁጠባ ቡድኖችን በETB በደህንነት ከሞባይል ብራውዘርዎ ያስተዳድሩ።",
+    "signInCta": "በስልክ OTP ይግቡ",
+    "kycCta": "የKYC ማረጋገጫ ያጠናቅቁ",
+    "dashboardCta": "ወደ አባል ዳሽቦርድ ይሂዱ",
+    "stepsTitle": "የመመዝገቢያ ሂደት",
+    "step1": "1. የSMS OTP ኮድ ለመቀበል የኢትዮጵያ ሞባይል ቁጥርዎን ያስገቡ።",
+    "step2": "2. ባለ 6 አሃዝ ኮዱን በማረጋገጥ ወደ መለያዎ ይግቡ።",
+    "step3": "3. ቡድኖችን ከመቀላቀልዎ በፊት የብሔራዊ ወይም የፋይዳ መታወቂያዎን ለKYC ያስገቡ።"
+  },
+  "member": {
+    "title": "የአባል ዳሽቦርድ (Abal)",
+    "subtitle": "የግል የእቁብ መረጃዎ በHW3 ውስጥ እዚህ ይታያል።",
+    "kycRequiredTitle": "የKYC ማረጋገጫ ያስፈልጋል",
+    "kycRequiredDescription": "የእቁብ ቡድኖችን ከመቀላቀልዎ ወይም ክፍያ ከመቀበልዎ በፊት ማንነትዎን ማረጋገጥ አለብዎት።",
+    "kycAction": "ወደ KYC ማረጋገጫ ይሂዱ",
+    "placeholderTitle": "የአባል ገጾች በHW3 ይጨመራሉ",
+    "placeholderDescription": "የእኔ እቁቦች፣ በግብዣ ኮድ መቀላቀል፣ Quick Pay፣ ሌጀር እና የቀጥታ እጣ ክፍል የHW3 ስራ ናቸው።"
+  },
+  "groupAdmin": {
+    "title": "የቡድን አስተዳደር ዳሽቦርድ (ሰብሳቢ / ጸሐፊ)",
+    "subtitle": "የቡድን አስተዳደር መሣሪያዎች በHW4 ውስጥ እዚህ ይታያሉ።",
+    "placeholderTitle": "የቡድን አስተዳደር ገጾች በHW4 ይጨመራሉ",
+    "placeholderDescription": "ቡድን መፍጠሪያ፣ የአባላት ማረጋገጫ፣ ደረሰኝ ማረጋገጫ እና የእጣ መቆጣጠሪያ የHW4 ስራ ናቸው።",
+    "accessDeniedTitle": "መዳረሻ ተከልክሏል",
+    "accessDeniedDescription": "ይህ ገጽ ለቡድን ሰብሳቢዎች እና ጸሐፊዎች ብቻ ክፍት ነው።"
+  },
+  "auth": {
+    "loginTitle": "በስልክ ቁጥር ይግቡ",
+    "loginSubtitle": "የአንድ ጊዜ የማረጋገጫ ኮድ (OTP) በSMS ለመቀበል የኢትዮጵያ ስልክ ቁጥርዎን ያስገቡ።",
+    "phoneLabel": "የኢትዮጵያ ሞባይል ስልክ ቁጥር",
+    "phonePlaceholder": "911 000 001 ወይም 0911 000 001",
+    "phoneHint": "ቁጥርዎን በራስ-ሰር ከ+251 ጋር እናስተካክላለን።",
+    "requestOtp": "የማረጋገጫ ኮድ ላክ",
+    "requestingOtp": "ኮድ በመላክ ላይ...",
+    "otpSentSuccess": "የማረጋገጫ ኮድ ተልኳል። እባክዎ የSMS መልእክትዎን ይመልከቱ።",
+    "sessionExpiredNotice": "የመግቢያ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ።",
+    "otpTitle": "ስልክ ቁጥር ያረጋግጡ",
+    "otpSubtitle": "የተላከውን ባለ 6 አሃዝ ኮድ ያስገቡ ወደ",
+    "otpInputLabel": "ባለ 6 አሃዝ የማረጋገጫ ኮድ",
+    "otpDigitLabel": "OTP አሃዝ",
+    "verifyOtp": "አረጋግጥና ቀጥል",
+    "verifyingOtp": "በማረጋገጥ ላይ...",
+    "resendCode": "ኮድ እንደገና ላክ",
+    "resendIn": "ኮድ እንደገና ለመላክ",
+    "seconds": "ሰከንድ",
+    "resendingCode": "አዲስ ኮድ በመላክ ላይ...",
+    "resendSuccess": "አዲስ የማረጋገጫ ኮድ ተልኳል።",
+    "changePhone": "ስልክ ቁጥር ቀይር",
+    "verifiedSuccess": "ስልክ ቁጥር ተረጋግጧል። በመቀጠል ላይ...",
+    "contractNotice": "ከባክኤንድ POST /api/v1/auth/otp/request እና POST /api/v1/auth/otp/verify ጋር ይገናኛል።",
+    "errors": {
+      "phoneRequired": "እባክዎ የኢትዮጵያ ስልክ ቁጥርዎን ያስገቡ።",
+      "phoneInvalid": "በ+251 9 ወይም +251 7 የሚጀምር ትክክለኛ የኢትዮጵያ ሞባይል ቁጥር ያስገቡ።",
+      "otpRequired": "እባክዎ ባለ 6 አሃዝ የማረጋገጫ ኮድ ያስገቡ።",
+      "otpIncomplete": "ሁሉንም 6 አሃዞች ያስገቡ።",
+      "otpInvalid": "የገባው ኮድ ትክክል አይደለም። እባክዎ ደግመው ይሞክሩ።",
+      "otpExpired": "የማረጋገጫ ኮዱ ጊዜ አብቅቷል። አዲስ ኮድ ይጠይቁ።",
+      "rateLimited": "በጣም ብዙ ሙከራዎች ተደርገዋል። እባክዎ ትንሽ ይጠብቁና እንደገና ይሞክሩ።",
+      "endpointUnavailable": "የማረጋገጫ አገልግሎት ገና በባክኤንድ ሰርቨር (/api/v1/auth/*) ላይ አልተዘጋጀም።",
+      "requestFailed": "የማረጋገጫ ኮድ መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "verifyFailed": "ኮዱን ማረጋገጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "networkError": "የኔትወርክ ስህተት። እባክዎ ግንኙነትዎን እና የባክኤንድ ሰርቨሩን ያረጋግጡ።",
+      "timeout": "ጥያቄው ጊዜው አልፏል። እባክዎ እንደገና ይሞክሩ።"
+    }
+  },
+  "kyc": {
+    "title": "የማንነት ማረጋገጫ (KYC)",
+    "subtitle": "የእቁብ ቡድኖችን ለመቀላቀልና ክፍያ ለመቀበል የብሔራዊ ወይም የፋይዳ መታወቂያዎን ያረጋግጡ።",
+    "instructionsTitle": "ከመጫንዎ በፊት",
+    "instructions": [
+      "የኢትዮጵያ ብሔራዊ መታወቂያ ወይም የፋይዳ መታወቂያ ግልጽ ፎቶ ወይም PDF ይጫኑ።",
+      "የሚፈቀዱ ፋይሎች፦ JPG, PNG, ወይም PDF (ከፍተኛው 5 MB — የባክኤንድ ውል እስኪረጋገጥ ጊዜያዊ)።",
+      "ሰነዶችዎ በደህንነት ወደ /api/v1/auth/kyc ይላካሉ፤ በብራውዘር ማከማቻ ውስጥ አይቀመጡም።"
+    ],
+    "fullNameLabel": "ሙሉ ሕጋዊ ስም",
+    "fullNamePlaceholder": "አበበ ከበደ",
+    "docTypeLabel": "የመታወቂያ ሰነድ ዓይነት",
+    "idNumberLabel": "የብሔራዊ / ፋይዳ መታወቂያ ቁጥር",
+    "idNumberPlaceholder": "የመታወቂያ ቁጥርዎን ያስገቡ",
+    "docFileLabel": "የመታወቂያ ሰነድ ፋይል",
+    "chooseFile": "መታወቂያ ሰነድ ይምረጡ",
+    "replaceFile": "ሰነድ ቀይር",
+    "removeFile": "አስወግድ",
+    "previewTitle": "የተመረጠው ሰነድ ቅድመ እይታ",
+    "pdfPreviewLabel": "ለመላክ የተዘጋጀ PDF ሰነድ",
+    "dropHint": "JPG, PNG, ወይም PDF እስከ 5 MB",
+    "submitKyc": "ለማረጋገጫ ላክ",
+    "submittingKyc": "ሰነዶች በመላክ ላይ...",
+    "submittedSuccess": "የKYC ሰነዶችዎ ለግምገማ ተልከዋል።",
+    "resubmitButton": "ሰነዶችን አሻሽለው እንደገና ይላኩ",
+    "goToDashboard": "ወደ አባል ዳሽቦርድ ቀጥል",
+    "statusLabel": "የአሁኑ የKYC ሁኔታ",
+    "authRequiredNotice": "የKYC ሰነዶችን ከመላክዎ በፊት እባክዎ በስልክ OTP ይግቡ።",
+    "docTypes": {
+      "fayda": "የፋይዳ ዲጂታል መታወቂያ",
+      "national": "የኢትዮጵያ ብሔራዊ / ቀበሌ መታወቂያ"
+    },
+    "statuses": {
+      "NONE": {
+        "badge": "NONE",
+        "title": "እስካሁን አልተላከም",
+        "description": "ማንነትዎ እንዲረጋገጥ የብሔራዊ ወይም የፋይዳ መታወቂያዎን ከታች ያስገቡ።"
+      },
+      "PENDING": {
+        "badge": "PENDING",
+        "title": "ማረጋገጫ በግምገማ ላይ ነው",
+        "description": "የላኩት የማንነት ሰነድ በመድረክ አስተዳዳሪ ግምገማ ላይ ነው። ሲረጋገጥ ማሳወቂያ ይደርስዎታል።"
+      },
+      "VERIFIED": {
+        "badge": "VERIFIED",
+        "title": "ማንነት ተረጋግጧል",
+        "description": "የKYC ማረጋገጫዎ ተጠናቋል። አሁን የእቁብ ቡድኖችን መቀላቀልና ክፍያ መቀበል ይችላሉ።"
+      },
+      "REJECTED": {
+        "badge": "REJECTED",
+        "title": "ማረጋገጫ ማስተካከያ ያስፈልገዋል",
+        "description": "የቀድሞው የKYC ማመልከቻ ውድቅ ተደርጓል። ከታች ያለውን ምክንያት ይመልከቱና ግልጽ ሰነድ እንደገና ይጫኑ።",
+        "reasonLabel": "ውድቅ የተደረገበት ምክንያት"
+      }
+    },
+    "errors": {
+      "fullNameRequired": "እባክዎ በመታወቂያዎ ላይ ያለውን ሙሉ ስም ያስገቡ።",
+      "idNumberRequired": "እባክዎ የብሔራዊ ወይም የፋይዳ መታወቂያ ቁጥር ያስገቡ።",
+      "fileRequired": "እባክዎ የሚጫን የመታወቂያ ሰነድ ፋይል ይምረጡ።",
+      "fileType": "የማይደገፍ የፋይል ዓይነት። JPG, PNG, ወይም PDF ይጫኑ።",
+      "fileSize": "ፋይሉ በጣም ትልቅ ነው። ከፍተኛው መጠን 5 MB ነው።",
+      "endpointUnavailable": "የKYC አገልግሎት ገና በባክኤንድ ሰርቨር (/api/v1/auth/kyc) ላይ አልተዘጋጀም።",
+      "unauthorized": "የመግቢያ ጊዜዎ አብቅቷል ወይም አልገቡም። እባክዎ በስልክ OTP እንደገና ይግቡ።",
+      "submitFailed": "የKYC ሰነዶችን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    }
+  },
+  "roles": {
+    "MEMBER": "አባል",
+    "GROUP_LEADER": "ሰብሳቢ",
+    "GROUP_TREASURER": "ጸሐፊ"
+  }
+}
