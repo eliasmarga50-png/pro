@@ -1,5 +1,25 @@
 const mongoose = require('mongoose');
 const { addAppendOnlyProtection } = require('../../shared/append-only.plugin');
+const { etbToMinor } = require('../../shared/etb');
+
+function ledgerDecimal(value) {
+  if (typeof value === 'string') return value;
+  if (Number.isSafeInteger(value)) return String(value);
+  if (value && value._bsontype === 'Decimal128') return value.toString();
+  throw new TypeError(
+    'Ledger ETB must be decimal text or a whole safe integer',
+  );
+}
+
+function validLedgerAmount(value) {
+  try {
+    const text = value.toString();
+    etbToMinor(text.startsWith('-') ? text.slice(1) : text);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 const ledgerEntrySchema = new mongoose.Schema(
   {
@@ -20,11 +40,12 @@ const ledgerEntrySchema = new mongoose.Schema(
       immutable: true,
     },
     amountETB: {
-      type: Number,
+      type: mongoose.Schema.Types.Decimal128,
       required: true,
+      set: ledgerDecimal,
       validate: {
-        validator: Number.isFinite,
-        message: 'amountETB must be a finite number',
+        validator: validLedgerAmount,
+        message: 'amountETB must be a supported decimal amount',
       },
       immutable: true,
     },
