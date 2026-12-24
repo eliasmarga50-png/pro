@@ -22,6 +22,7 @@ function setup() {
   const provider = {
     createReference: createOrderReference,
     initiate: jest.fn(async () => ({ checkoutId: 'checkout' })),
+    queryStatus: jest.fn(),
   };
   const service = createPaymentService({
     Contribution,

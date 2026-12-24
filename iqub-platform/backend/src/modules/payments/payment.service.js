@@ -1,5 +1,6 @@
 const { randomUUID } = require('node:crypto');
 const { etbToMinor, minorToEtb } = require('../../shared/etb');
+const { requirePaymentProvider } = require('./provider.contract');
 
 // Amounts and membership must be resolved by the calling business service.
 // Providers supply createReference(attemptId) and initiate(payment).
@@ -16,13 +17,7 @@ function createPaymentService({
     method,
   }) {
     const provider = providers[method];
-    if (
-      !provider ||
-      typeof provider.createReference !== 'function' ||
-      typeof provider.initiate !== 'function'
-    ) {
-      throw new Error('Payment provider is unavailable');
-    }
+    requirePaymentProvider(provider);
     const amount = etbToMinor(amountETB);
     const penalty = etbToMinor(penaltyETB);
     const total = amount + penalty;
