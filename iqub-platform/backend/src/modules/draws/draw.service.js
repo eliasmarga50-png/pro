@@ -30,6 +30,15 @@ function createDrawService({
             session,
           );
           if (!group) throw new DrawError('GROUP_NOT_FOUND', 404);
+          // Serialize draws across cycles in the same group. A conflicting
+          // transaction retries with the latest winner history.
+          const groupWrite = await IqubGroup.updateOne(
+            { _id: cycle.groupId },
+            { $inc: { drawRevision: 1 } },
+            { session },
+          );
+          if (groupWrite.modifiedCount !== 1)
+            throw new DrawError('GROUP_NOT_FOUND', 404);
           const memberships = await Membership.find({
             groupId: cycle.groupId,
             status: 'ACTIVE',

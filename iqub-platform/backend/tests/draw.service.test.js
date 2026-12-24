@@ -58,11 +58,15 @@ function setup() {
   const Payout = {
     create: jest.fn(async (items) => records.payouts.push(...items)),
   };
+  const IqubGroup = {
+    findById: () => query({ contributionAmountETB: '100.00' }),
+    updateOne: jest.fn(async () => ({ modifiedCount: 1 })),
+  };
   const service = createDrawService({
     connection: { startSession: async () => session },
     lock: createDrawLock({ redis }),
     Cycle,
-    IqubGroup: { findById: () => query({ contributionAmountETB: '100.00' }) },
+    IqubGroup,
     Membership: { find: () => query(memberships) },
     Contribution: { find: () => query(contributions) },
     DrawResult: {
@@ -76,7 +80,7 @@ function setup() {
     calculatePayoutMinor: async () => 20000,
     chooseWinner: (ids) => ids[0],
   });
-  return { service, cycle, contributions, records, Payout };
+  return { service, cycle, contributions, records, Payout, session, IqubGroup };
 }
 
 const request = { cycleId: 'cycle', actorId: 'actor' };
@@ -108,6 +112,16 @@ test('concurrent requests produce one recorded winner', async () => {
   ).toHaveLength(1);
   expect(records.draws).toHaveLength(1);
   expect(records.payouts).toHaveLength(1);
+});
+
+test('serializes group draws inside the same transaction', async () => {
+  const { service, session, IqubGroup } = setup();
+  await service.draw(request);
+  expect(IqubGroup.updateOne).toHaveBeenCalledWith(
+    { _id: 'group' },
+    { $inc: { drawRevision: 1 } },
+    { session },
+  );
 });
 
 test('incomplete contributions leave the cycle unchanged', async () => {

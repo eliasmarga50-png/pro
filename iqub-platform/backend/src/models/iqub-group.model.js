@@ -31,6 +31,7 @@ const groupSchema = new mongoose.Schema(
     penaltyRules: mongoose.Schema.Types.Mixed,
     inviteCode: { type: String, required: true, immutable: true },
     status: { type: String, required: true },
+    drawRevision: { type: Number, default: 0, min: 0 },
   },
   { collection: 'iqubGroups', timestamps: true },
 );
