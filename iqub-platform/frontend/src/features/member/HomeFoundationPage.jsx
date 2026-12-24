@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ShieldCheck } from 'lucide-react';
 import { KYC_STATUSES, ROUTES } from '../../config/constants';
+import { IqubLogo } from '../../components/common/IqubLogo';
 import { useAuth } from '../auth/AuthContext';
 
 export function HomeFoundationPage({ t }) {
@@ -21,8 +21,8 @@ export function HomeFoundationPage({ t }) {
   return (
     <section className="mx-auto max-w-2xl space-y-6">
       <div className="rounded-card border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand">
-          <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+        <div className="mb-5 flex justify-start">
+          <IqubLogo variant="primary" alt={t('app.title')} className="h-24 w-auto" />
         </div>
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('home.title')}</h1>
         <p className="mt-2 text-sm text-slate-600 sm:text-base">{t('home.description')}</p>

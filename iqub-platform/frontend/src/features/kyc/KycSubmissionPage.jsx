@@ -5,6 +5,7 @@ import { KYC_STATUSES, KYC_UPLOAD_CONSTRAINTS, ROUTES } from '../../config/const
 import { submitKyc } from '../../services/authService';
 import { formatFileSize } from '../../utils/formatters';
 import { validateKycFile, validateKycForm } from '../../utils/validators';
+import { IqubLogo } from '../../components/common/IqubLogo';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../auth/AuthContext';
@@ -152,9 +153,12 @@ export function KycSubmissionPage({ t }) {
     <section className="mx-auto w-full max-w-2xl space-y-6">
       <div className="rounded-card border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('kyc.title')}</h1>
-            <p className="mt-1 text-sm text-slate-600">{t('kyc.subtitle')}</p>
+          <div className="flex items-start gap-3">
+            <IqubLogo variant="icon" alt="" className="mt-0.5 h-10 w-10 shrink-0" />
+            <div>
+              <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('kyc.title')}</h1>
+              <p className="mt-1 text-sm text-slate-600">{t('kyc.subtitle')}</p>
+            </div>
           </div>
           <div className="flex flex-col items-end gap-1">
             <span className="text-xs font-medium text-slate-500">{t('kyc.statusLabel')}</span>

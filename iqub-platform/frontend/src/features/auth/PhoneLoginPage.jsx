@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Phone, ShieldAlert } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 import { OTP_CONFIG, ROUTES } from '../../config/constants';
 import { requestOtp } from '../../services/authService';
 import { validatePhoneInput } from '../../utils/validators';
+import { IqubLogo } from '../../components/common/IqubLogo';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from './AuthContext';
 
@@ -79,10 +80,8 @@ export function PhoneLoginPage({ t }) {
   return (
     <section className="mx-auto w-full max-w-md">
       <div className="rounded-card border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="mb-6 flex flex-col gap-2">
-          <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-soft text-brand">
-            <Phone className="h-5 w-5" aria-hidden="true" />
-          </div>
+        <div className="mb-6 flex flex-col items-center gap-3 text-center">
+          <IqubLogo variant="primary" alt={t('app.title')} className="h-24 w-auto" />
           <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('auth.loginTitle')}</h1>
           <p className="text-sm text-slate-600">{t('auth.loginSubtitle')}</p>
         </div>
