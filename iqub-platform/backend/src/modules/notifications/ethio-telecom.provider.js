@@ -1,4 +1,3 @@
-
 const { SmsProvider } = require('./sms.provider');
 
 class EthioTelecomProvider extends SmsProvider {
@@ -20,7 +19,7 @@ class EthioTelecomProvider extends SmsProvider {
     }
 
     throw new Error(
-      'Ethio Telecom API authentication must be verified before live sending'
+      'Ethio Telecom API authentication must be verified before live sending',
     );
   }
 }

@@ -1,4 +1,3 @@
-
 const { Notification } = require('./notification.model');
 const { getSmsTemplate } = require('./sms.templates');
 const { NotificationRetry } = require('./notification.retry');

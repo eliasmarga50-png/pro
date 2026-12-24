@@ -19,7 +19,7 @@ function createApp(options = {}) {
       checkDb: options.checkDb,
       checkRedis: options.checkRedis,
       timeoutMs: options.healthTimeoutMs,
-    })
+    }),
   );
 
   app.use(notFoundHandler);

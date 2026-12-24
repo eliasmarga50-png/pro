@@ -1,5 +1,6 @@
-
-const { EthioTelecomProvider } = require('../src/modules/notifications/ethio-telecom.provider');
+const {
+  EthioTelecomProvider,
+} = require('../src/modules/notifications/ethio-telecom.provider');
 
 describe('EthioTelecomProvider', () => {
   test('rejects incomplete configuration', async () => {
@@ -13,7 +14,7 @@ describe('EthioTelecomProvider', () => {
       provider.sendSms({
         to: '+251900000000',
         message: 'Test notification',
-      })
+      }),
     ).rejects.toThrow('Ethio Telecom configuration is incomplete');
   });
 
@@ -24,9 +25,9 @@ describe('EthioTelecomProvider', () => {
       accessToken: 'test-token',
     });
 
-    await expect(
-      provider.sendSms({ to: '', message: 'Test' })
-    ).rejects.toThrow('Recipient and message are required');
+    await expect(provider.sendSms({ to: '', message: 'Test' })).rejects.toThrow(
+      'Recipient and message are required',
+    );
   });
 
   test('keeps live SMS sending disabled until authentication is verified', async () => {
@@ -40,9 +41,9 @@ describe('EthioTelecomProvider', () => {
       provider.sendSms({
         to: '+251900000000',
         message: 'Test notification',
-      })
+      }),
     ).rejects.toThrow(
-      'Ethio Telecom API authentication must be verified before live sending'
+      'Ethio Telecom API authentication must be verified before live sending',
     );
   });
 });

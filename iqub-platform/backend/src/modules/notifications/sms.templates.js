@@ -1,4 +1,3 @@
-
 const smsTemplates = {
   en: {
     dueReminder:
@@ -7,19 +6,16 @@ const smsTemplates = {
     drawReminder:
       'Reminder: The next draw for {groupName} is scheduled for {drawDate}.',
 
-    general:
-      'Notification from {groupName}: {message}',
+    general: 'Notification from {groupName}: {message}',
   },
 
   am: {
     dueReminder:
       'ማስታወሻ፦ ለ{groupName} የ{amountETB} ብር መዋጮዎ በ{dueDate} የመጨረሻ ቀን አለው።',
 
-    drawReminder:
-      'ማስታወሻ፦ የ{groupName} ቀጣይ ዕጣ በ{drawDate} ይካሄዳል።',
+    drawReminder: 'ማስታወሻ፦ የ{groupName} ቀጣይ ዕጣ በ{drawDate} ይካሄዳል።',
 
-    general:
-      'ከ{groupName} ማሳወቂያ፦ {message}',
+    general: 'ከ{groupName} ማሳወቂያ፦ {message}',
   },
 
   om: {
@@ -29,8 +25,7 @@ const smsTemplates = {
     drawReminder:
       'Yaadachiisa: Carraan itti aanu garee {groupName} keessatti {drawDate} gaggeeffama.',
 
-    general:
-      'Beeksisa garee {groupName} irraa: {message}',
+    general: 'Beeksisa garee {groupName} irraa: {message}',
   },
 };
 

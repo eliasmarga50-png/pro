@@ -49,13 +49,17 @@ describe('Express Foundation: Health, CORS, Env & Error Handler', () => {
       .get('/api/v1/health')
       .set('Origin', 'http://localhost:5173');
     expect(feRes.status).toBe(200);
-    expect(feRes.headers['access-control-allow-origin']).toBe('http://localhost:5173');
+    expect(feRes.headers['access-control-allow-origin']).toBe(
+      'http://localhost:5173',
+    );
 
     const dashRes = await request(app)
       .get('/api/v1/health')
       .set('Origin', 'http://localhost:5174');
     expect(dashRes.status).toBe(200);
-    expect(dashRes.headers['access-control-allow-origin']).toBe('http://localhost:5174');
+    expect(dashRes.headers['access-control-allow-origin']).toBe(
+      'http://localhost:5174',
+    );
   });
 
   test('CORS blocks unauthorized origins with 403 error envelope', async () => {
@@ -72,7 +76,8 @@ describe('Express Foundation: Health, CORS, Env & Error Handler', () => {
     expect(res.status).toBe(403);
     expect(res.body).toEqual({
       code: 'CORS_ORIGIN_FORBIDDEN',
-      message: 'Origin https://unauthorized.example.com is not allowed by CORS policy',
+      message:
+        'Origin https://unauthorized.example.com is not allowed by CORS policy',
       details: [],
     });
   });
@@ -96,7 +101,7 @@ describe('Express Foundation: Health, CORS, Env & Error Handler', () => {
         PORT: '5000',
         FRONTEND_ORIGIN: 'https://iqub.example.com',
         DASHBOARD_ORIGIN: 'https://admin.iqub.example.com',
-      })
+      }),
     ).toThrow(/Invalid environment configuration/);
   });
 });

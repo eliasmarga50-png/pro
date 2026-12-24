@@ -1,5 +1,6 @@
-
-const { NotificationRetry } = require('../src/modules/notifications/notification.retry');
+const {
+  NotificationRetry,
+} = require('../src/modules/notifications/notification.retry');
 
 describe('NotificationRetry', () => {
   let retry;
@@ -60,9 +61,9 @@ describe('NotificationRetry', () => {
   });
 
   test('stops after reaching the maximum attempts', async () => {
-    const operation = jest.fn().mockRejectedValue(
-      new Error('SMS delivery failed'),
-    );
+    const operation = jest
+      .fn()
+      .mockRejectedValue(new Error('SMS delivery failed'));
 
     const result = await retry.execute(operation);
 

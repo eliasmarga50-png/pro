@@ -1,6 +1,9 @@
-
-const { NotificationService } = require('../src/modules/notifications/notification.service');
-const { NotificationRetry } = require('../src/modules/notifications/notification.retry');
+const {
+  NotificationService,
+} = require('../src/modules/notifications/notification.service');
+const {
+  NotificationRetry,
+} = require('../src/modules/notifications/notification.retry');
 
 describe('NotificationService', () => {
   let mockSmsProvider;
@@ -72,9 +75,7 @@ describe('NotificationService', () => {
   });
 
   test('uses in-app fallback when SMS delivery fails', async () => {
-    mockSmsProvider.sendSms.mockRejectedValue(
-      new Error('SMS delivery failed'),
-    );
+    mockSmsProvider.sendSms.mockRejectedValue(new Error('SMS delivery failed'));
 
     const result = await service.sendSmsNotification({
       userId: 'user123',
