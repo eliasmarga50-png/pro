@@ -16,7 +16,9 @@ repository layout with the team before creating additional projects.
 1. Run `npm ci`, `npm run lint`, `npm run format:check`, `npm test` and
    `npm run build:check` from the backend directory.
 2. Confirm the environment has the variables required by `src/config/env.js`.
-   Use the intended preview or production values for that environment.
+   In the authorized production environment, run
+   `npm run validate:production-env`. This checks field presence and format
+   without connecting to services. Use the intended values for each environment.
 3. Deploy a preview through the approved Git workflow.
 4. Run `npm run smoke:api -- https://<backend-host>` with the actual preview
    host. Confirm both clients use that backend and exercise their agreed
