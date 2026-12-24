@@ -11,7 +11,7 @@ function collectJavaScript(directory) {
 }
 
 const roots = ['src', 'api'].filter((directory) => fs.existsSync(directory));
-const files = roots.flatMap(collectJavaScript);
+const files = [...roots.flatMap(collectJavaScript), 'app.js', 'scripts/validate-build.js'];
 for (const file of files) {
   const result = spawnSync(process.execPath, ['--check', file], {
     encoding: 'utf8',
