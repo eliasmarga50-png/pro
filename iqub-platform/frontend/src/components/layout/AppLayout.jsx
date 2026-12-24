@@ -1,7 +1,8 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { LogOut, ShieldCheck } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { GROUP_ROLES, ROUTES, SUPPORTED_LANGUAGES } from '../../config/constants';
 import { useAuth } from '../../features/auth/AuthContext';
+import { IqubLogo } from '../common/IqubLogo';
 import { Button } from '../ui/Button';
 
 export function AppLayout({ locale, setLocale, t, children }) {
@@ -25,18 +26,24 @@ export function AppLayout({ locale, setLocale, t, children }) {
     }`;
 
   return (
-    <div className="min-h-screen bg-surface-muted text-slate-900">
+    <div className="flex min-h-screen flex-col bg-surface-muted text-slate-900">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center justify-between gap-3">
-            <Link to={ROUTES.HOME} className="flex items-center gap-2">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-control bg-brand text-white">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            <Link
+              to={ROUTES.HOME}
+              className="flex items-center gap-2.5"
+              aria-label={t('app.title')}
+            >
+              <IqubLogo variant="icon" alt="" className="h-9 w-9 sm:hidden" />
+              <IqubLogo
+                variant="horizontal"
+                alt={t('app.title')}
+                className="hidden h-9 w-auto sm:block"
+              />
+              <span className="text-sm font-bold leading-tight text-slate-900 sm:hidden">
+                {t('app.title')}
               </span>
-              <div>
-                <p className="text-sm font-bold leading-tight text-slate-900">{t('app.title')}</p>
-                <p className="hidden text-xs text-slate-500 sm:block">{t('app.subtitle')}</p>
-              </div>
             </Link>
 
             <div className="flex items-center gap-2 sm:hidden">
@@ -112,7 +119,14 @@ export function AppLayout({ locale, setLocale, t, children }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:py-8">{children}</main>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-8">{children}</main>
+
+      <footer className="mt-auto bg-[#141f25] text-slate-200">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-4 sm:flex-row">
+          <IqubLogo variant="dark" alt={t('app.title')} className="h-11 w-auto" />
+          <p className="text-center text-xs text-slate-300 sm:text-right">{t('app.subtitle')}</p>
+        </div>
+      </footer>
     </div>
   );
 }

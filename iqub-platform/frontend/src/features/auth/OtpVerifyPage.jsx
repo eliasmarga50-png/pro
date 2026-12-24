@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, KeyRound, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { KYC_STATUSES, OTP_CONFIG, ROUTES } from '../../config/constants';
 import { requestOtp, verifyOtp } from '../../services/authService';
 import { formatCountdown } from '../../utils/formatters';
 import { maskPhoneNumber } from '../../utils/phone';
 import { validateOtpCode } from '../../utils/validators';
+import { IqubLogo } from '../../components/common/IqubLogo';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from './AuthContext';
 
@@ -238,10 +239,8 @@ export function OtpVerifyPage({ t }) {
   return (
     <section className="mx-auto w-full max-w-md">
       <div className="rounded-card border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="mb-6 flex flex-col gap-2">
-          <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-soft text-brand">
-            <KeyRound className="h-5 w-5" aria-hidden="true" />
-          </div>
+        <div className="mb-6 flex flex-col items-center gap-2.5 text-center">
+          <IqubLogo variant="icon" alt={t('app.title')} className="h-14 w-14" />
           <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('auth.otpTitle')}</h1>
           <p className="text-sm text-slate-600">
             {t('auth.otpSubtitle')}{' '}
