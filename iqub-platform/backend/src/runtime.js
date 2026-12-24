@@ -1,6 +1,7 @@
 const { env } = require('./config/env');
 const { connectDatabase } = require('./config/database');
 const { createRedisClient } = require('./config/redis');
+const { monitor } = require('./monitoring');
 
 function createRuntimeInitializer({ connectDatabase, createRedisClient, env }) {
   let initialization;
@@ -16,6 +17,7 @@ function createRuntimeInitializer({ connectDatabase, createRedisClient, env }) {
         })
         .catch((error) => {
           initialization = undefined;
+          monitor.report('DEPENDENCY_INITIALIZATION_FAILED');
           throw error;
         });
     }
