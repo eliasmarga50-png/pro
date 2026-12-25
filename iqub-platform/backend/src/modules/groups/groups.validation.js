@@ -5,11 +5,7 @@ const createGroupSchema = z.object({
 
   contributionAmountETB: z.number().positive(),
 
-  cycleFrequency: z.enum([
-    'WEEKLY',
-    'BIWEEKLY',
-    'MONTHLY',
-  ]),
+  cycleFrequency: z.enum(['WEEKLY', 'BIWEEKLY', 'MONTHLY']),
 
   maxMembers: z.number().int().min(2).max(100),
 });

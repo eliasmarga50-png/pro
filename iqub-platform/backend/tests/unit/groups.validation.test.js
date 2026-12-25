@@ -15,9 +15,7 @@ describe('Group creation validation', () => {
   });
 
   test('rejects a short group name', () => {
-    expect(() =>
-      validateCreateGroup({ ...validGroup, name: 'AB' })
-    ).toThrow();
+    expect(() => validateCreateGroup({ ...validGroup, name: 'AB' })).toThrow();
   });
 
   test('rejects zero contribution amount', () => {
@@ -25,7 +23,7 @@ describe('Group creation validation', () => {
       validateCreateGroup({
         ...validGroup,
         contributionAmountETB: 0,
-      })
+      }),
     ).toThrow();
   });
 
@@ -34,7 +32,7 @@ describe('Group creation validation', () => {
       validateCreateGroup({
         ...validGroup,
         cycleFrequency: 'YEARLY',
-      })
+      }),
     ).toThrow();
   });
 
@@ -43,7 +41,7 @@ describe('Group creation validation', () => {
       validateCreateGroup({
         ...validGroup,
         maxMembers: 2.5,
-      })
+      }),
     ).toThrow();
   });
 });
