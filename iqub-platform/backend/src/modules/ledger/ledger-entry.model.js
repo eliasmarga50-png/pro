@@ -52,6 +52,17 @@ const ledgerEntrySchema = new mongoose.Schema(
 ledgerEntrySchema.index({ groupId: 1, recordedAt: -1 });
 ledgerEntrySchema.index({ cycleId: 1, recordedAt: -1 });
 ledgerEntrySchema.index({ referenceId: 1 });
+// Safety net: a contribution, penalty or payout can only be recorded once,
+// even if two requests race. CORRECTION entries may repeat for one reference.
+ledgerEntrySchema.index(
+  { referenceId: 1, entryType: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      entryType: { $in: ['CONTRIBUTION', 'PENALTY', 'PAYOUT'] },
+    },
+  },
+);
 addAppendOnlyProtection(ledgerEntrySchema);
 
 const LedgerEntry =
