@@ -33,9 +33,12 @@ export function AppLayout({ locale, setLocale, t, children }) {
             <Link
               to={ROUTES.HOME}
               className="flex items-center gap-2.5"
-              aria-label={t('app.title')}
+              aria-label={t('app.brandTagline')}
             >
-              <IqubLogo variant="primary" alt={t('app.title')} className="h-11 w-auto sm:h-12" />
+              <IqubLogo variant="primary" alt="" className="h-10 w-auto shrink-0 sm:h-11" />
+              <span className="text-sm font-bold leading-tight tracking-tight text-slate-900 sm:text-base">
+                Digital Ethiopian Iqub Platform
+              </span>
             </Link>
 
             <div className="flex items-center gap-2 sm:hidden">
