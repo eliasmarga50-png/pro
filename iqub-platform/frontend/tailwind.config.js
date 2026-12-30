@@ -15,7 +15,7 @@ export default {
         },
         surface: {
           DEFAULT: '#ffffff',
-          muted: '#c8e6c9',
+          muted: '#a7f3d0',
         },
       },
       borderRadius: {
