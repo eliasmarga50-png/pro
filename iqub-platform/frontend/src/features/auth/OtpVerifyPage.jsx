@@ -240,7 +240,7 @@ export function OtpVerifyPage({ t }) {
     <section className="mx-auto w-full max-w-md">
       <div className="rounded-card border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 flex flex-col items-center gap-2.5 text-center">
-          <IqubLogo variant="icon" alt={t('app.title')} className="h-14 w-14" />
+          <IqubLogo variant="primary" alt={t('app.title')} className="h-24 w-auto" />
           <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('auth.otpTitle')}</h1>
           <p className="text-sm text-slate-600">
             {t('auth.otpSubtitle')}{' '}

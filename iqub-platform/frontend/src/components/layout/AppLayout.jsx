@@ -35,15 +35,7 @@ export function AppLayout({ locale, setLocale, t, children }) {
               className="flex items-center gap-2.5"
               aria-label={t('app.title')}
             >
-              <IqubLogo variant="icon" alt="" className="h-9 w-9 sm:hidden" />
-              <IqubLogo
-                variant="horizontal"
-                alt={t('app.title')}
-                className="hidden h-9 w-auto sm:block"
-              />
-              <span className="text-sm font-bold leading-tight text-slate-900 sm:hidden">
-                {t('app.title')}
-              </span>
+              <IqubLogo variant="primary" alt={t('app.title')} className="h-11 w-auto sm:h-12" />
             </Link>
 
             <div className="flex items-center gap-2 sm:hidden">
@@ -121,10 +113,10 @@ export function AppLayout({ locale, setLocale, t, children }) {
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-8">{children}</main>
 
-      <footer className="mt-auto bg-[#141f25] text-slate-200">
+      <footer className="mt-auto border-t border-slate-200 bg-white text-slate-600">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-4 sm:flex-row">
-          <IqubLogo variant="dark" alt={t('app.title')} className="h-11 w-auto" />
-          <p className="text-center text-xs text-slate-300 sm:text-right">{t('app.subtitle')}</p>
+          <IqubLogo variant="primary" alt={t('app.title')} className="h-14 w-auto" />
+          <p className="text-center text-xs text-slate-500 sm:text-right">{t('app.subtitle')}</p>
         </div>
       </footer>
     </div>

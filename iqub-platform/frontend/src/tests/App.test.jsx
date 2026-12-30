@@ -20,10 +20,16 @@ describe('App foundation and localization', () => {
 
     const desktopLangSelect = screen.getAllByLabelText(/language/i)[1];
     await user.selectOptions(desktopLangSelect, 'am');
-    expect(screen.getByText('ዲጂታል የኢትዮጵያ እቁብ')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'እንኳን ወደ ዲጂታል የኢትዮጵያ እቁብ በደህና መጡ' })
+    ).toBeInTheDocument();
 
     await user.selectOptions(desktopLangSelect, 'om');
-    expect(screen.getByText('Iqubii Dijitaalaa Itoophiyaa')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: 'Baga gara Iqubii Dijitaalaa Itoophiyaatti nagaan dhuftan',
+      })
+    ).toBeInTheDocument();
   });
 
   it('redirects unauthenticated users from protected /kyc route to /login', () => {

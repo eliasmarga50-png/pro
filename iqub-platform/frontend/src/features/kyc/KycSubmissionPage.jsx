@@ -154,7 +154,7 @@ export function KycSubmissionPage({ t }) {
       <div className="rounded-card border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <IqubLogo variant="icon" alt="" className="mt-0.5 h-10 w-10 shrink-0" />
+            <IqubLogo variant="primary" alt="" className="mt-0.5 h-16 w-auto shrink-0" />
             <div>
               <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('kyc.title')}</h1>
               <p className="mt-1 text-sm text-slate-600">{t('kyc.subtitle')}</p>
