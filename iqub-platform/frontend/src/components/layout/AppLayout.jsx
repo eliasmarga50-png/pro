@@ -21,22 +21,22 @@ export function AppLayout({ locale, setLocale, t, children }) {
   const navLinkClass = ({ isActive }) =>
     `rounded-control px-3 py-2 text-base font-bold transition-colors whitespace-nowrap ${
       isActive
-        ? 'bg-brand-soft text-brand'
-        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+        ? 'bg-white/75 text-emerald-900 shadow-sm'
+        : 'text-slate-900 hover:bg-white/45 hover:text-emerald-950'
     }`;
 
   return (
     <div className="flex min-h-screen flex-col bg-surface-muted text-slate-900">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-20 border-b border-[#c9a23b] bg-[#e5c158]">
         <div className="flex w-full flex-col gap-3 py-3 pl-2 pr-4 sm:flex-row sm:items-center sm:justify-between sm:pl-3 sm:pr-6">
           <div className="flex items-center justify-between gap-3">
             <Link
               to={ROUTES.HOME}
-              className="flex items-center gap-2"
+              className="flex items-center gap-4 sm:gap-5"
               aria-label={t('app.brandTagline')}
             >
-              <IqubLogo variant="primary" alt="" className="mr-0 h-11 w-auto shrink-0 sm:h-12" />
-              <span className="text-lg font-bold leading-tight tracking-tight text-emerald-800 sm:text-xl">
+              <IqubLogo variant="primary" alt="" className="mr-0 h-14 w-auto shrink-0 sm:h-16" />
+              <span className="text-lg font-bold leading-tight tracking-tight text-emerald-900 sm:text-xl">
                 Digital Ethiopian Iqub Platform
               </span>
             </Link>
@@ -119,10 +119,12 @@ export function AppLayout({ locale, setLocale, t, children }) {
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-8">{children}</main>
 
-      <footer className="mt-auto border-t border-slate-200 bg-white text-slate-600">
+      <footer className="mt-auto border-t border-[#c9a23b] bg-[#e5c158] text-slate-900">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-4 sm:flex-row">
           <IqubLogo variant="primary" alt={t('app.title')} className="h-14 w-auto" />
-          <p className="text-center text-xs text-slate-500 sm:text-right">{t('app.subtitle')}</p>
+          <p className="text-center text-xs font-medium text-slate-900 sm:text-right">
+            {t('app.subtitle')}
+          </p>
         </div>
       </footer>
     </div>
