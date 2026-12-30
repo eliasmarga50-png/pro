@@ -19,31 +19,26 @@ export function HomeFoundationPage({ t }) {
       : t('home.kycCta');
 
   return (
-    <section className="mx-auto max-w-2xl space-y-6">
-      <div className="rounded-card border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <section className="mx-auto max-w-2xl py-4 sm:py-8">
+      <div className="rounded-panel border border-slate-200/80 bg-white p-6 shadow-card sm:p-10">
         <div className="mb-5 flex justify-start">
-          <IqubLogo variant="primary" alt={t('app.title')} className="h-24 w-auto" />
+          <IqubLogo variant="primary" alt={t('app.brandTagline')} className="h-24 w-auto" />
         </div>
-        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('home.title')}</h1>
-        <p className="mt-2 text-sm text-slate-600 sm:text-base">{t('home.description')}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+          {t('home.title')}
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+          {t('home.description')}
+        </p>
 
-        <div className="mt-6">
+        <div className="mt-8">
           <Link
             to={ctaPath}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-control bg-brand px-5 text-base font-medium text-white transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="inline-flex h-12 items-center justify-center rounded-control bg-brand px-6 text-[0.9375rem] font-semibold text-white shadow-sm transition-all duration-150 hover:bg-brand-hover hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             {ctaLabel}
           </Link>
         </div>
-      </div>
-
-      <div className="rounded-card border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-base font-semibold text-slate-900">{t('home.stepsTitle')}</h2>
-        <ul className="mt-3 space-y-2 text-sm text-slate-600">
-          <li>{t('home.step1')}</li>
-          <li>{t('home.step2')}</li>
-          <li>{t('home.step3')}</li>
-        </ul>
       </div>
     </section>
   );

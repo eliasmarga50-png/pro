@@ -1,6 +1,7 @@
 {
   "app": {
     "title": "ዲጂታል የኢትዮጵያ እቁብ",
+    "brandTagline": "DIGITAL ETHIOPIAN IQUB PLATFORM",
     "subtitle": "ለሞባይል የተመቻቸ የእቁብ ቁጠባ መድረክ (ETB)",
     "language": "ቋንቋ"
   },
@@ -30,13 +31,9 @@
   "home": {
     "title": "እንኳን ወደ ዲጂታል የኢትዮጵያ እቁብ በደህና መጡ",
     "description": "ባህላዊ የኢትዮጵያ እቁብ ቁጠባ ቡድኖችን በETB በደህንነት ከሞባይል ብራውዘርዎ ያስተዳድሩ።",
-    "signInCta": "በስልክ OTP ይግቡ",
+    "signInCta": "ይግቡ",
     "kycCta": "የKYC ማረጋገጫ ያጠናቅቁ",
-    "dashboardCta": "ወደ አባል ዳሽቦርድ ይሂዱ",
-    "stepsTitle": "የመመዝገቢያ ሂደት",
-    "step1": "1. የSMS OTP ኮድ ለመቀበል የኢትዮጵያ ሞባይል ቁጥርዎን ያስገቡ።",
-    "step2": "2. ባለ 6 አሃዝ ኮዱን በማረጋገጥ ወደ መለያዎ ይግቡ።",
-    "step3": "3. ቡድኖችን ከመቀላቀልዎ በፊት የብሔራዊ ወይም የፋይዳ መታወቂያዎን ለKYC ያስገቡ።"
+    "dashboardCta": "ወደ አባል ዳሽቦርድ ይሂዱ"
   },
   "member": {
     "title": "የአባል ዳሽቦርድ (Abal)",
@@ -56,13 +53,17 @@
     "accessDeniedDescription": "ይህ ገጽ ለቡድን ሰብሳቢዎች እና ጸሐፊዎች ብቻ ክፍት ነው።"
   },
   "auth": {
-    "loginTitle": "በስልክ ቁጥር ይግቡ",
-    "loginSubtitle": "የአንድ ጊዜ የማረጋገጫ ኮድ (OTP) በSMS ለመቀበል የኢትዮጵያ ስልክ ቁጥርዎን ያስገቡ።",
-    "phoneLabel": "የኢትዮጵያ ሞባይል ስልክ ቁጥር",
-    "phonePlaceholder": "911 000 001 ወይም 0911 000 001",
-    "phoneHint": "ቁጥርዎን በራስ-ሰር ከ+251 ጋር እናስተካክላለን።",
+    "loginTitle": "እንኳን በደህና ተመለሱ",
+    "loginSubtitle": "ቁጠባዎን ለማስተዳደርና ከእቁብ ማህበረሰብዎ ጋር ለመገናኘት ወደ እቁብ መለያዎ ይግቡ።",
+    "brandMessage": "ለማህበረሰብዎ የተዘጋጀ አስተማማኝ፣ ግልጽ እና ከወለድ ነጻ የእቁብ ቁጠባ።",
+    "countryCodeLabel": "የአገር መደወያ ኮድ",
+    "phoneLabel": "ስልክ ቁጥር",
+    "phoneHint": "ያለ መሪ 0 የአገር ውስጥ ሞባይል ቁጥርዎን ያስገቡ።",
+    "fullNumberLabel": "ሙሉ ቁጥር",
+    "signInButton": "ይግቡ",
     "requestOtp": "የማረጋገጫ ኮድ ላክ",
     "requestingOtp": "ኮድ በመላክ ላይ...",
+    "otpNotice": "ቁጥርዎን ለማረጋገጥ ባለ 6 አሃዝ የማረጋገጫ ኮድ በSMS እንልክልዎታለን።",
     "otpSentSuccess": "የማረጋገጫ ኮድ ተልኳል። እባክዎ የSMS መልእክትዎን ይመልከቱ።",
     "sessionExpiredNotice": "የመግቢያ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ።",
     "otpTitle": "ስልክ ቁጥር ያረጋግጡ",
@@ -78,19 +79,19 @@
     "resendSuccess": "አዲስ የማረጋገጫ ኮድ ተልኳል።",
     "changePhone": "ስልክ ቁጥር ቀይር",
     "verifiedSuccess": "ስልክ ቁጥር ተረጋግጧል። በመቀጠል ላይ...",
-    "contractNotice": "ከባክኤንድ POST /api/v1/auth/otp/request እና POST /api/v1/auth/otp/verify ጋር ይገናኛል።",
     "errors": {
-      "phoneRequired": "እባክዎ የኢትዮጵያ ስልክ ቁጥርዎን ያስገቡ።",
-      "phoneInvalid": "በ+251 9 ወይም +251 7 የሚጀምር ትክክለኛ የኢትዮጵያ ሞባይል ቁጥር ያስገቡ።",
+      "phoneRequired": "እባክዎ ስልክ ቁጥርዎን ያስገቡ።",
+      "phoneInvalidET": "ያለ መሪ 0 በ9 ወይም በ7 የሚጀምር ትክክለኛ ባለ 9 አሃዝ የኢትዮጵያ ሞባይል ቁጥር ያስገቡ።",
+      "phoneInvalidBI": "በ7 ወይም በ6 የሚጀምር ትክክለኛ ባለ 8 ወይም 9 አሃዝ የቡሩንዲ ሞባይል ቁጥር ያስገቡ።",
       "otpRequired": "እባክዎ ባለ 6 አሃዝ የማረጋገጫ ኮድ ያስገቡ።",
       "otpIncomplete": "ሁሉንም 6 አሃዞች ያስገቡ።",
       "otpInvalid": "የገባው ኮድ ትክክል አይደለም። እባክዎ ደግመው ይሞክሩ።",
       "otpExpired": "የማረጋገጫ ኮዱ ጊዜ አብቅቷል። አዲስ ኮድ ይጠይቁ።",
       "rateLimited": "በጣም ብዙ ሙከራዎች ተደርገዋል። እባክዎ ትንሽ ይጠብቁና እንደገና ይሞክሩ።",
-      "endpointUnavailable": "የማረጋገጫ አገልግሎት ገና በባክኤንድ ሰርቨር (/api/v1/auth/*) ላይ አልተዘጋጀም።",
+      "endpointUnavailable": "የማረጋገጫ አገልግሎት በአሁኑ ጊዜ አይገኝም። እባክዎ ቆይተው እንደገና ይሞክሩ።",
       "requestFailed": "የማረጋገጫ ኮድ መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
       "verifyFailed": "ኮዱን ማረጋገጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
-      "networkError": "የኔትወርክ ስህተት። እባክዎ ግንኙነትዎን እና የባክኤንድ ሰርቨሩን ያረጋግጡ።",
+      "networkError": "የኔትወርክ ስህተት። እባክዎ ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
       "timeout": "ጥያቄው ጊዜው አልፏል። እባክዎ እንደገና ይሞክሩ።"
     }
   },

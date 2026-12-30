@@ -30,6 +30,33 @@ export const OTP_CONFIG = {
   RESEND_COOLDOWN_SECONDS: 60,
 };
 
+export const DEFAULT_COUNTRY_CODE = 'ET';
+
+export const SUPPORTED_COUNTRIES = [
+  {
+    code: 'ET',
+    name: 'Ethiopia',
+    dialCode: '+251',
+    dialDigits: '251',
+    placeholder: '911 234 567',
+    minLength: 9,
+    maxLength: 9,
+    localPattern: /^[79]\d{8}$/,
+    errorKey: 'auth.errors.phoneInvalidET',
+  },
+  {
+    code: 'BI',
+    name: 'Burundi',
+    dialCode: '+257',
+    dialDigits: '257',
+    placeholder: '79 123 456',
+    minLength: 8,
+    maxLength: 9,
+    localPattern: /^[67]\d{7,8}$/,
+    errorKey: 'auth.errors.phoneInvalidBI',
+  },
+];
+
 export const KYC_UPLOAD_CONSTRAINTS = {
   MAX_FILE_SIZE_BYTES: 5 * 1024 * 1024, // 5 MB default pending backend contract confirmation
   MAX_FILE_SIZE_MB: 5,

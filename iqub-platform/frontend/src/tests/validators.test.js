@@ -6,21 +6,31 @@ import {
 } from '../utils/validators';
 
 describe('HW2 validators', () => {
-  it('validates Ethiopian phone input', () => {
-    expect(validatePhoneInput('')).toEqual({
+  it('validates Ethiopian (+251) and Burundi (+257) phone inputs', () => {
+    expect(validatePhoneInput('', 'ET')).toEqual({
       isValid: false,
       errorKey: 'auth.errors.phoneRequired',
       normalized: null,
     });
-    expect(validatePhoneInput('12345')).toEqual({
+    expect(validatePhoneInput('12345', 'ET')).toEqual({
       isValid: false,
-      errorKey: 'auth.errors.phoneInvalid',
+      errorKey: 'auth.errors.phoneInvalidET',
       normalized: null,
     });
-    expect(validatePhoneInput('0911 000 001')).toEqual({
+    expect(validatePhoneInput('911 000 001', 'ET')).toEqual({
       isValid: true,
       errorKey: null,
       normalized: '+251911000001',
+    });
+    expect(validatePhoneInput('79 123 456', 'BI')).toEqual({
+      isValid: true,
+      errorKey: null,
+      normalized: '+25779123456',
+    });
+    expect(validatePhoneInput('12345', 'BI')).toEqual({
+      isValid: false,
+      errorKey: 'auth.errors.phoneInvalidBI',
+      normalized: null,
     });
   });
 

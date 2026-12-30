@@ -1,15 +1,16 @@
-import { KYC_UPLOAD_CONSTRAINTS, OTP_CONFIG } from '../config/constants';
-import { normalizeEthiopianPhone } from './phone';
+import { DEFAULT_COUNTRY_CODE, KYC_UPLOAD_CONSTRAINTS, OTP_CONFIG } from '../config/constants';
+import { getCountryConfig, normalizePhoneNumber } from './phone';
 
 const NUMERIC_ONLY_REGEX = /^\d+$/;
 
-export function validatePhoneInput(rawValue) {
+export function validatePhoneInput(rawValue, countryCode = DEFAULT_COUNTRY_CODE) {
+  const country = getCountryConfig(countryCode);
   if (!rawValue || !String(rawValue).trim()) {
     return { isValid: false, errorKey: 'auth.errors.phoneRequired', normalized: null };
   }
-  const normalized = normalizeEthiopianPhone(String(rawValue));
+  const normalized = normalizePhoneNumber(String(rawValue), country.code);
   if (!normalized) {
-    return { isValid: false, errorKey: 'auth.errors.phoneInvalid', normalized: null };
+    return { isValid: false, errorKey: country.errorKey, normalized: null };
   }
   return { isValid: true, errorKey: null, normalized };
 }

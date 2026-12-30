@@ -9,13 +9,14 @@ describe('App foundation and localization', () => {
     window.history.pushState({}, '', '/');
   });
 
-  it('renders home page and switches languages cleanly across en, am, and om', async () => {
+  it('renders clean home page without onboarding filler and switches languages across en, am, and om', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     expect(
       screen.getByRole('heading', { name: /welcome to digital ethiopian iqub/i })
     ).toBeInTheDocument();
+    expect(screen.queryByText(/how onboarding works/i)).not.toBeInTheDocument();
 
     const desktopLangSelect = screen.getAllByLabelText(/language/i)[1];
     await user.selectOptions(desktopLangSelect, 'am');
@@ -28,6 +29,6 @@ describe('App foundation and localization', () => {
   it('redirects unauthenticated users from protected /kyc route to /login', () => {
     window.history.pushState({}, '', '/kyc');
     render(<App />);
-    expect(screen.getByRole('heading', { name: /sign in with phone number/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /welcome back/i })).toBeInTheDocument();
   });
 });

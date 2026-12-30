@@ -45,7 +45,51 @@ describe('HW2 Phone OTP & KYC flows', () => {
     }
   });
 
-  it('validates Ethiopian phone number and shows honest backend-unavailable error on 404', async () => {
+  it('defaults to Ethiopia (+251), updates placeholder for Burundi (+257), and prevents duplicate country codes', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(jsonResponse({ message: 'OTP sent' }, 200));
+
+    renderAppAt('/login');
+
+    expect(screen.getByRole('heading', { name: /welcome back/i })).toBeInTheDocument();
+    expect(screen.getByText('DIGITAL ETHIOPIAN IQUB PLATFORM')).toBeInTheDocument();
+    expect(screen.queryByText(/how onboarding works/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/post \/api\/v1/i)).not.toBeInTheDocument();
+
+    const countrySelect = screen.getByLabelText(/country calling code/i);
+    const phoneInput = screen.getByLabelText(/phone number/i);
+
+    expect(countrySelect).toHaveValue('ET');
+    expect(phoneInput).toHaveAttribute('placeholder', '911 234 567');
+    expect(phoneInput.getAttribute('placeholder')).not.toContain('09');
+
+    await user.click(phoneInput);
+    await user.paste('+251 0911 234 567');
+    expect(phoneInput).toHaveValue('911 234 567');
+    expect(screen.getByText('+251 911 234 567')).toBeInTheDocument();
+
+    await user.selectOptions(countrySelect, 'BI');
+    expect(phoneInput).toHaveAttribute('placeholder', '79 123 456');
+
+    await user.clear(phoneInput);
+    await user.type(phoneInput, '79123456');
+    expect(screen.getByText('+257 79 123 456')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
+
+    await waitFor(() => {
+      expect(globalThis.fetch).toHaveBeenCalledWith(
+        expect.stringContaining('/auth/otp/request'),
+        expect.objectContaining({
+          method: 'POST',
+          credentials: 'include',
+          body: JSON.stringify({ phoneNumber: '+25779123456' }),
+        })
+      );
+    });
+  });
+
+  it('validates Ethiopian phone number and shows honest unavailable error on 404', async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       jsonResponse({ code: 'NOT_FOUND', message: 'Route not found', details: [] }, 404)
@@ -53,20 +97,20 @@ describe('HW2 Phone OTP & KYC flows', () => {
 
     renderAppAt('/login');
 
-    await user.click(screen.getByRole('button', { name: /send verification code/i }));
-    expect(screen.getByRole('alert')).toHaveTextContent(/please enter your ethiopian mobile/i);
+    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/please enter your phone number/i);
 
-    const phoneInput = screen.getByLabelText(/ethiopian mobile number/i);
+    const phoneInput = screen.getByLabelText(/phone number/i);
     await user.type(phoneInput, '12345');
-    await user.click(screen.getByRole('button', { name: /send verification code/i }));
+    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
     expect(screen.getByRole('alert')).toHaveTextContent(/valid ethiopian mobile number/i);
 
     await user.clear(phoneInput);
-    await user.type(phoneInput, '0911000001');
-    await user.click(screen.getByRole('button', { name: /send verification code/i }));
+    await user.type(phoneInput, '911000001');
+    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
 
     await waitFor(() => {
-      expect(screen.getByRole('alert')).toHaveTextContent(/not available yet/i);
+      expect(screen.getByRole('alert')).toHaveTextContent(/currently unavailable/i);
     });
     expect(globalThis.fetch).toHaveBeenCalledWith(
       expect.stringContaining('/auth/otp/request'),
@@ -100,8 +144,8 @@ describe('HW2 Phone OTP & KYC flows', () => {
 
     renderAppAt('/login');
 
-    await user.type(screen.getByLabelText(/ethiopian mobile number/i), '911000001');
-    await user.click(screen.getByRole('button', { name: /send verification code/i }));
+    await user.type(screen.getByLabelText(/phone number/i), '911000001');
+    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /verify phone number/i })).toBeInTheDocument();
@@ -213,8 +257,8 @@ describe('HW2 Phone OTP & KYC flows', () => {
 
     renderAppAt('/login');
 
-    await user.type(screen.getByLabelText(/ethiopian mobile number/i), '911000009');
-    await user.click(screen.getByRole('button', { name: /send verification code/i }));
+    await user.type(screen.getByLabelText(/phone number/i), '911000009');
+    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
 
     await waitFor(() => {
       expect(screen.getByLabelText('OTP digit 1')).toBeInTheDocument();
@@ -249,8 +293,8 @@ describe('HW2 Phone OTP & KYC flows', () => {
 
     renderAppAt('/login');
 
-    await user.type(screen.getByLabelText(/ethiopian mobile number/i), '911000004');
-    await user.click(screen.getByRole('button', { name: /send verification code/i }));
+    await user.type(screen.getByLabelText(/phone number/i), '911000004');
+    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
 
     await waitFor(() => {
       expect(screen.getByLabelText('OTP digit 1')).toBeInTheDocument();
@@ -262,6 +306,33 @@ describe('HW2 Phone OTP & KYC flows', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /member dashboard \(abal\)/i })).toBeVisible();
+    });
+  });
+
+  it('prevents duplicate submissions while login request is loading', async () => {
+    const user = userEvent.setup();
+    let resolveRequest;
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveRequest = () => resolve(jsonResponse({ message: 'OTP sent' }, 200));
+        })
+    );
+
+    renderAppAt('/login');
+
+    await user.type(screen.getByLabelText(/phone number/i), '911000005');
+    const submitBtn = screen.getByRole('button', { name: /^sign in$/i });
+    await user.click(submitBtn);
+
+    expect(submitBtn).toBeDisabled();
+    expect(submitBtn).toHaveAttribute('aria-busy', 'true');
+    await user.click(submitBtn);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    resolveRequest();
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: /verify phone number/i })).toBeInTheDocument();
     });
   });
 });

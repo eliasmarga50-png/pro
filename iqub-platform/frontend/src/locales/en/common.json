@@ -1,6 +1,7 @@
 {
   "app": {
     "title": "Digital Ethiopian Iqub",
+    "brandTagline": "DIGITAL ETHIOPIAN IQUB PLATFORM",
     "subtitle": "Mobile-first rotating savings platform (ETB)",
     "language": "Language"
   },
@@ -30,13 +31,9 @@
   "home": {
     "title": "Welcome to Digital Ethiopian Iqub",
     "description": "Manage your traditional Ethiopian Iqub savings groups securely in ETB from your mobile browser.",
-    "signInCta": "Sign in with Phone OTP",
+    "signInCta": "Sign In",
     "kycCta": "Complete KYC Verification",
-    "dashboardCta": "Go to Member Dashboard",
-    "stepsTitle": "How onboarding works",
-    "step1": "1. Enter your Ethiopian mobile number to request an SMS OTP code.",
-    "step2": "2. Verify the 6-digit code to start an authenticated session.",
-    "step3": "3. Submit your National or Fayda ID for KYC verification before joining groups."
+    "dashboardCta": "Go to Member Dashboard"
   },
   "member": {
     "title": "Member Dashboard (Abal)",
@@ -56,13 +53,17 @@
     "accessDeniedDescription": "This view is only available to Group Leaders (Sebsabi) and Treasurers (Tsehafi)."
   },
   "auth": {
-    "loginTitle": "Sign in with Phone Number",
-    "loginSubtitle": "Enter your Ethiopian mobile number to receive a one-time verification code via SMS.",
-    "phoneLabel": "Ethiopian Mobile Number",
-    "phonePlaceholder": "911 000 001 or 0911 000 001",
-    "phoneHint": "We automatically format your number with +251.",
+    "loginTitle": "Welcome Back",
+    "loginSubtitle": "Sign in to your Iqub account to manage your savings and stay connected with your Iqub community.",
+    "brandMessage": "Safe, transparent, and interest-free rotating savings designed for your community.",
+    "countryCodeLabel": "Country calling code",
+    "phoneLabel": "Phone Number",
+    "phoneHint": "Enter your local mobile number without a leading 0.",
+    "fullNumberLabel": "Full number",
+    "signInButton": "Sign In",
     "requestOtp": "Send Verification Code",
     "requestingOtp": "Sending code...",
+    "otpNotice": "We'll send a 6-digit verification code via SMS to confirm your number.",
     "otpSentSuccess": "Verification code sent. Please check your SMS messages.",
     "sessionExpiredNotice": "Your session has expired. Please sign in again.",
     "otpTitle": "Verify Phone Number",
@@ -78,19 +79,19 @@
     "resendSuccess": "A new verification code has been sent.",
     "changePhone": "Change phone number",
     "verifiedSuccess": "Phone number verified. Redirecting...",
-    "contractNotice": "Connects to backend POST /api/v1/auth/otp/request and POST /api/v1/auth/otp/verify.",
     "errors": {
-      "phoneRequired": "Please enter your Ethiopian mobile phone number.",
-      "phoneInvalid": "Enter a valid Ethiopian mobile number starting with +251 9 or +251 7 (9 digits after +251).",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneInvalidET": "Enter a valid Ethiopian mobile number (9 digits starting with 9 or 7, without a leading 0).",
+      "phoneInvalidBI": "Enter a valid Burundi mobile number (8 or 9 digits starting with 7 or 6).",
       "otpRequired": "Please enter the 6-digit verification code.",
       "otpIncomplete": "Enter all 6 digits of your verification code.",
       "otpInvalid": "The verification code is incorrect. Please check and try again.",
       "otpExpired": "This verification code has expired. Request a new code.",
       "rateLimited": "Too many attempts. Please wait before trying again.",
-      "endpointUnavailable": "Authentication service endpoint is not available yet on the backend server (/api/v1/auth/*).",
+      "endpointUnavailable": "Authentication service is currently unavailable. Please try again later.",
       "requestFailed": "Unable to send verification code. Please try again.",
       "verifyFailed": "Unable to verify code. Please try again.",
-      "networkError": "Network error. Please check your connection and backend server availability.",
+      "networkError": "Network error. Please check your connection and try again.",
       "timeout": "Request timed out. Please try again."
     }
   },

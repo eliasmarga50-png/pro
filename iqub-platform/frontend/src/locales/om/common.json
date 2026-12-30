@@ -1,6 +1,7 @@
 {
   "app": {
     "title": "Iqubii Dijitaalaa Itoophiyaa",
+    "brandTagline": "DIGITAL ETHIOPIAN IQUB PLATFORM",
     "subtitle": "Waltajjii qusannoo Iqubii mobaayilaaf mijatu (ETB)",
     "language": "Afaan"
   },
@@ -30,13 +31,9 @@
   "home": {
     "title": "Baga gara Iqubii Dijitaalaa Itoophiyaatti nagaan dhuftan",
     "description": "Gareewwan qusannoo Iqubii aadaa Itoophiyaa ETB dhaan nageenyaan braawzara mobaayilaa irraa bulchi.",
-    "signInCta": "OTP Bilbilaatiin Seeni",
+    "signInCta": "Seeni",
     "kycCta": "Mirkaneessa KYC Xumuri",
-    "dashboardCta": "Gara Daashboordii Miseensaa Deemi",
-    "stepsTitle": "Akkaataa galmee",
-    "step1": "1. Koodii SMS OTP argachuuf lakkoofsa mobaayilaa Itoophiyaa galchi.",
-    "step2": "2. Koodii dijitii 6 mirkaneessuun seensa kee jalqabi.",
-    "step3": "3. Garee seenuu dura Waraqaa Eenyummaa Biyyaalessaa ykn Fayda KYC f ergi."
+    "dashboardCta": "Gara Daashboordii Miseensaa Deemi"
   },
   "member": {
     "title": "Daashboordii Miseensaa (Abal)",
@@ -56,13 +53,17 @@
     "accessDeniedDescription": "Fuulli kun Dura Bu'oota (Sebsabi) fi Qabduu Maallaqaa (Tsehafi) qofaaf banama."
   },
   "auth": {
-    "loginTitle": "Lakkoofsa Bilbilaatiin Seeni",
-    "loginSubtitle": "Koodii mirkaneessaa yeroo tokkoo (OTP) SMS dhaan argachuuf lakkoofsa mobaayilaa Itoophiyaa galchi.",
-    "phoneLabel": "Lakkoofsa Mobaayilaa Itoophiyaa",
-    "phonePlaceholder": "911 000 001 ykn 0911 000 001",
-    "phoneHint": "Lakkoofsa kee ofumaan +251 waliin sirreessina.",
+    "loginTitle": "Baga Nagaan Deebitan",
+    "loginSubtitle": "Qusannoo kee bulchuuf fi hawaasa Iqubii kee waliin qunnamtii qabaachuuf herrega Iqubii keetti seeni.",
+    "brandMessage": "Qusannoo Iqubii nageenya qabu, ifa ta'ee fi dhala irraa bilisa hawaasa keetiif qophaa'e.",
+    "countryCodeLabel": "Koodii biyyaa",
+    "phoneLabel": "Lakkoofsa Bilbilaa",
+    "phoneHint": "Lakkoofsa mobaayilaa biyya keessaa 0 malee galchi.",
+    "fullNumberLabel": "Lakkoofsa guutuu",
+    "signInButton": "Seeni",
     "requestOtp": "Koodii Mirkaneessaa Ergi",
     "requestingOtp": "Koodii ergaa jira...",
+    "otpNotice": "Lakkoofsa kee mirkaneessuuf koodii mirkaneessaa dijitii 6 SMS dhaan siif ergina.",
     "otpSentSuccess": "Koodiin mirkaneessaa ergameera. Ergaa SMS kee ilaali.",
     "sessionExpiredNotice": "Yeroon seensaa kee xumurameera. Maaloo irra deebi'ii seeni.",
     "otpTitle": "Lakkoofsa Bilbilaa Mirkaneessi",
@@ -78,19 +79,19 @@
     "resendSuccess": "Koodiin mirkaneessaa haaraan ergameera.",
     "changePhone": "Lakkoofsa bilbilaa jijjiiri",
     "verifiedSuccess": "Lakkoofsi bilbilaa mirkanaa'eera. Dabarsaa jira...",
-    "contractNotice": "Backend POST /api/v1/auth/otp/request fi POST /api/v1/auth/otp/verify waliin walqunnama.",
     "errors": {
-      "phoneRequired": "Maaloo lakkoofsa bilbilaa Itoophiyaa galchi.",
-      "phoneInvalid": "Lakkoofsa mobaayilaa sirrii +251 9 ykn +251 7 jalqabu galchi.",
+      "phoneRequired": "Maaloo lakkoofsa bilbilaa kee galchi.",
+      "phoneInvalidET": "Lakkoofsa mobaayilaa Itoophiyaa sirrii dijitii 9 (9 ykn 7 jalqabu, 0 malee) galchi.",
+      "phoneInvalidBI": "Lakkoofsa mobaayilaa Burundii sirrii dijitii 8 ykn 9 (7 ykn 6 jalqabu) galchi.",
       "otpRequired": "Maaloo koodii mirkaneessaa dijitii 6 galchi.",
       "otpIncomplete": "Dijitiiwwan 6 hunda guuti.",
       "otpInvalid": "Koodiin galchite sirrii miti. Irra deebi'ii yaali.",
       "otpExpired": "Yeroon koodii kanaa darbeera. Koodii haaraa gaafadhu.",
       "rateLimited": "Yaalii baay'ee taasifameera. Maaloo xiqqoo eegiitii irra deebi'ii yaali.",
-      "endpointUnavailable": "Tajaajilli mirkaneessaa ammayyuu sarvara backend (/api/v1/auth/*) irratti hin qophoofne.",
+      "endpointUnavailable": "Tajaajilli mirkaneessaa yeroof hin argamu. Maaloo booda irra deebi'ii yaali.",
       "requestFailed": "Koodii mirkaneessaa erguun hin danda'amne. Irra deebi'ii yaali.",
       "verifyFailed": "Koodii mirkaneessuun hin danda'amne. Irra deebi'ii yaali.",
-      "networkError": "Dogoggora neetworkii. Qunnamtii kee fi sarvara backend mirkaneessi.",
+      "networkError": "Dogoggora neetworkii. Qunnamtii kee mirkaneessii irra deebi'ii yaali.",
       "timeout": "Gaaffiin yeroon irra darbeera. Irra deebi'ii yaali."
     }
   },
