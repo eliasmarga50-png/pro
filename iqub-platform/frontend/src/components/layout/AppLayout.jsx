@@ -26,7 +26,7 @@ export function AppLayout({ locale, setLocale, t, children }) {
     }`;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#a7f3d0] text-slate-900">
+    <div className="flex min-h-screen flex-col bg-[#065f46] text-slate-900">
       <header className="sticky top-0 z-20 border-b border-[#c9a23b] bg-[#e5c158]">
         <div className="flex w-full flex-col gap-3 py-3 pl-2 pr-4 sm:flex-row sm:items-center sm:justify-between sm:pl-3 sm:pr-6">
           <div className="flex items-center justify-between gap-3">
@@ -117,7 +117,7 @@ export function AppLayout({ locale, setLocale, t, children }) {
         </div>
       </header>
 
-      <main className="w-full flex-1 bg-[#a7f3d0]">
+      <main className="w-full flex-1 bg-[#065f46]">
         <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:py-8">{children}</div>
       </main>
 
