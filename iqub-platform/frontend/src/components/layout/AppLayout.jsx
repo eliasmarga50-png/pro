@@ -19,7 +19,7 @@ export function AppLayout({ locale, setLocale, t, children }) {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `rounded-control px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
+    `rounded-control px-3 py-2 text-base font-medium transition-colors whitespace-nowrap ${
       isActive
         ? 'bg-brand-soft text-brand'
         : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -32,11 +32,11 @@ export function AppLayout({ locale, setLocale, t, children }) {
           <div className="flex items-center justify-between gap-3">
             <Link
               to={ROUTES.HOME}
-              className="flex items-center gap-2.5"
+              className="flex items-center gap-3"
               aria-label={t('app.brandTagline')}
             >
-              <IqubLogo variant="primary" alt="" className="h-10 w-auto shrink-0 sm:h-11" />
-              <span className="text-sm font-bold leading-tight tracking-tight text-slate-900 sm:text-base">
+              <IqubLogo variant="primary" alt="" className="h-11 w-auto shrink-0 sm:h-12" />
+              <span className="text-lg font-bold leading-tight tracking-tight text-emerald-800 sm:text-xl">
                 Digital Ethiopian Iqub Platform
               </span>
             </Link>
@@ -49,7 +49,7 @@ export function AppLayout({ locale, setLocale, t, children }) {
                 id="lang-select-mobile"
                 value={locale}
                 onChange={(e) => setLocale(e.target.value)}
-                className="min-h-[38px] rounded-control border border-slate-300 bg-white px-2 text-xs font-medium text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                className="min-h-[38px] rounded-control border border-slate-300 bg-white px-2 text-sm font-medium text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
               >
                 {SUPPORTED_LANGUAGES.map((lang) => (
                   <option key={lang.code} value={lang.code}>
@@ -94,7 +94,7 @@ export function AppLayout({ locale, setLocale, t, children }) {
                 id="lang-select-desktop"
                 value={locale}
                 onChange={(e) => setLocale(e.target.value)}
-                className="min-h-[38px] rounded-control border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                className="min-h-[38px] rounded-control border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
               >
                 {SUPPORTED_LANGUAGES.map((lang) => (
                   <option key={lang.code} value={lang.code}>
