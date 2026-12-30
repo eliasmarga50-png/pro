@@ -19,23 +19,23 @@ export function AppLayout({ locale, setLocale, t, children }) {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `rounded-control px-3 py-2 text-base font-medium transition-colors whitespace-nowrap ${
+    `rounded-control px-3 py-2 text-base font-bold transition-colors whitespace-nowrap ${
       isActive
         ? 'bg-brand-soft text-brand'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
     }`;
 
   return (
     <div className="flex min-h-screen flex-col bg-surface-muted text-slate-900">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full flex-col gap-3 py-3 pl-2 pr-4 sm:flex-row sm:items-center sm:justify-between sm:pl-3 sm:pr-6">
           <div className="flex items-center justify-between gap-3">
             <Link
               to={ROUTES.HOME}
-              className="flex items-center gap-3"
+              className="flex items-center gap-2"
               aria-label={t('app.brandTagline')}
             >
-              <IqubLogo variant="primary" alt="" className="h-11 w-auto shrink-0 sm:h-12" />
+              <IqubLogo variant="primary" alt="" className="mr-0 h-11 w-auto shrink-0 sm:h-12" />
               <span className="text-lg font-bold leading-tight tracking-tight text-emerald-800 sm:text-xl">
                 Digital Ethiopian Iqub Platform
               </span>
@@ -49,7 +49,7 @@ export function AppLayout({ locale, setLocale, t, children }) {
                 id="lang-select-mobile"
                 value={locale}
                 onChange={(e) => setLocale(e.target.value)}
-                className="min-h-[38px] rounded-control border border-slate-300 bg-white px-2 text-sm font-medium text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                className="min-h-[38px] rounded-control border border-slate-300 bg-white px-2 text-sm font-bold text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
               >
                 {SUPPORTED_LANGUAGES.map((lang) => (
                   <option key={lang.code} value={lang.code}>
@@ -60,8 +60,11 @@ export function AppLayout({ locale, setLocale, t, children }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-1">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            <nav
+              aria-label="Main navigation"
+              className="flex flex-wrap items-center gap-4 sm:gap-6"
+            >
               <NavLink to={ROUTES.HOME} className={navLinkClass} end>
                 {t('nav.home')}
               </NavLink>
@@ -94,7 +97,7 @@ export function AppLayout({ locale, setLocale, t, children }) {
                 id="lang-select-desktop"
                 value={locale}
                 onChange={(e) => setLocale(e.target.value)}
-                className="min-h-[38px] rounded-control border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                className="min-h-[38px] rounded-control border border-slate-300 bg-white px-2.5 text-sm font-bold text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
               >
                 {SUPPORTED_LANGUAGES.map((lang) => (
                   <option key={lang.code} value={lang.code}>
