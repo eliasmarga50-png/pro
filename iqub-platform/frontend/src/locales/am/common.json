@@ -34,7 +34,13 @@
     "signInCta": "ይግቡ",
     "kycCta": "የKYC ማረጋገጫ ያጠናቅቁ",
     "dashboardCta": "ወደ አባል ዳሽቦርድ ይሂዱ",
-    "communityImageAlt": "የኢትዮጵያ ማህበረሰብ አባላት በስልካቸው ዲጂታል እቁብን በደስታ ሲጠቀሙ"
+    "communityImageAlt": "የኢትዮጵያ ማህበረሰብ አባላት በስልካቸው ዲጂታል እቁብን በደስታ ሲጠቀሙ",
+    "communityImageLabel": "የማህበረሰብ እቁብ ቁጠባ • በETB በኦንላይን",
+    "communityCaptionTitle": "በዲጂታል የኢትዮጵያ እቁብ በጋራ ይቆጥቡ",
+    "communityCaptionBody": "አባላት በኦንላይን ተገናኝተው የኢትዮጵያ ብር (ETB) መዋጮዎችን በቴሌብር፣ በቻፓ ወይም በባንክ ደረሰኝ ያዋጣሉ። እያንዳንዱ ክፍያ በግልጽ የጋራ ሌጀር እና በፍትሃዊ ዲጂታል እጣ ይመራል።",
+    "communityTagSavings": "የETB ቡድን ቁጠባ",
+    "communityTagLedger": "ግልጽ የጋራ ሌጀር",
+    "communityTagDraws": "ፍትሃዊ ዲጂታል እጣ"
   },
   "member": {
     "title": "የአባል ዳሽቦርድ (Abal)",

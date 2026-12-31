@@ -34,7 +34,13 @@
     "signInCta": "Sign In",
     "kycCta": "Complete KYC Verification",
     "dashboardCta": "Go to Member Dashboard",
-    "communityImageAlt": "Ethiopian community members happily using Digital Ethiopian Iqub together on their smartphones"
+    "communityImageAlt": "Ethiopian community members happily using Digital Ethiopian Iqub together on their smartphones",
+    "communityImageLabel": "Community Iqub Savings • Online in ETB",
+    "communityCaptionTitle": "Saving Together on Digital Ethiopian Iqub",
+    "communityCaptionBody": "Members connect online to pool Ethiopian Birr (ETB) contributions through Telebirr, Chapa, or bank receipts. Every payment is tracked in a transparent shared ledger with fair, automated digital draws.",
+    "communityTagSavings": "ETB Group Savings",
+    "communityTagLedger": "Transparent Ledger",
+    "communityTagDraws": "Fair Digital Draws"
   },
   "member": {
     "title": "Member Dashboard (Abal)",

@@ -34,7 +34,13 @@
     "signInCta": "Seeni",
     "kycCta": "Mirkaneessa KYC Xumuri",
     "dashboardCta": "Gara Daashboordii Miseensaa Deemi",
-    "communityImageAlt": "Miseensonni hawaasa Itoophiyaa waliin ta'uun bilbila isaanitiin Iqubii Dijitaalaa gammachuudhaan fayyadamaa"
+    "communityImageAlt": "Miseensonni hawaasa Itoophiyaa waliin ta'uun bilbila isaanitiin Iqubii Dijitaalaa gammachuudhaan fayyadamaa",
+    "communityImageLabel": "Qusannoo Iqubii Hawaasaa • Onlaayinii ETB dhaan",
+    "communityCaptionTitle": "Iqubii Dijitaalaa Itoophiyaa Irratti Waliin Qusadhaa",
+    "communityCaptionBody": "Miseensonni onlaayiniin walitti dhufuun buusii Birrii Itoophiyaa (ETB) Telebirr, Chapa ykn nagahee baankitiin sassaabu. Kaffaltiin hundi leejarii waliinii ifaa fi carraa dijitaalaa haqa-qabeessaan hordofama.",
+    "communityTagSavings": "Qusannoo Garee ETB",
+    "communityTagLedger": "Leejarii Ifa Ta'e",
+    "communityTagDraws": "Carraa Haqa-Qabeessa"
   },
   "member": {
     "title": "Daashboordii Miseensaa (Abal)",
