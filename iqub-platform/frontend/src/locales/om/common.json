@@ -1,1 +1,168 @@
-{}
+{
+  "app": {
+    "title": "Iqubii Dijitaalaa Itoophiyaa",
+    "subtitle": "Waltajjii qusannoo Iqubii mobaayilaaf mijatu (ETB)",
+    "language": "Afaan"
+  },
+  "nav": {
+    "home": "Fuula Duraa",
+    "login": "Seensa OTP",
+    "kyc": "Mirkaneessa KYC",
+    "member": "Miseensa (Abal)",
+    "groupAdmin": "Bulchiinsa Garee",
+    "logout": "Ba'i"
+  },
+  "actions": {
+    "continue": "Itti Fufi",
+    "retry": "Irra Deebi'i Yaali",
+    "cancel": "Haqi",
+    "loading": "Hojjechaa jira...",
+    "submit": "Ergi",
+    "back": "Duubatti"
+  },
+  "states": {
+    "loading": "Fe'amaa jira...",
+    "emptyTitle": "Wanti tokko illee hin jiru",
+    "emptyDescription": "Yeroo API duubaa waliin walqunnamu odeeffannoon asitti mul'ata.",
+    "errorTitle": "Dogoggorri uumameera",
+    "errorDescription": "Maaloo qunnamtii kee mirkaneessii irra deebi'ii yaali."
+  },
+  "home": {
+    "title": "Baga gara Iqubii Dijitaalaa Itoophiyaatti nagaan dhuftan",
+    "description": "Gareewwan qusannoo Iqubii aadaa Itoophiyaa ETB dhaan nageenyaan braawzara mobaayilaa irraa bulchi.",
+    "signInCta": "OTP Bilbilaatiin Seeni",
+    "kycCta": "Mirkaneessa KYC Xumuri",
+    "dashboardCta": "Gara Daashboordii Miseensaa Deemi",
+    "stepsTitle": "Akkaataa galmee",
+    "step1": "1. Koodii SMS OTP argachuuf lakkoofsa mobaayilaa Itoophiyaa galchi.",
+    "step2": "2. Koodii dijitii 6 mirkaneessuun seensa kee jalqabi.",
+    "step3": "3. Garee seenuu dura Waraqaa Eenyummaa Biyyaalessaa ykn Fayda KYC f ergi."
+  },
+  "member": {
+    "title": "Daashboordii Miseensaa (Abal)",
+    "subtitle": "Ibsi Iqubii dhuunfaa kee HW3 keessatti asitti mul'ata.",
+    "kycRequiredTitle": "Mirkaneessi KYC barbaachisa",
+    "kycRequiredDescription": "Gareewwan Iqubii seenuu ykn kaffaltii marsaa fudhachuu dura eenyummaa kee mirkaneessuu qabda.",
+    "kycAction": "Gara Mirkaneessa KYC Deemi",
+    "placeholderTitle": "Amaloonni miseensaa HW3 keessatti dhufu",
+    "placeholderDescription": "Iqubii koo, koodii afeerraatiin seenuu, Quick Pay, leejarii dubbifamu, fi Kutaa Carraa Kallattii hojii HW3 ti."
+  },
+  "groupAdmin": {
+    "title": "Daashboordii Bulchiinsa Garee (Sebsabi / Tsehafi)",
+    "subtitle": "Meeshaaleen bulchiinsa garee HW4 keessatti asitti mul'atu.",
+    "placeholderTitle": "Amaloonni bulchiinsa garee HW4 keessatti dhufu",
+    "placeholderDescription": "Ijaarsa garee, toora mirkaneessa miseensotaa, mirkaneessa nagahee, fi to'annoo carraa hojii HW4 ti.",
+    "accessDeniedTitle": "Seensi dhorkameera",
+    "accessDeniedDescription": "Fuulli kun Dura Bu'oota (Sebsabi) fi Qabduu Maallaqaa (Tsehafi) qofaaf banama."
+  },
+  "auth": {
+    "loginTitle": "Lakkoofsa Bilbilaatiin Seeni",
+    "loginSubtitle": "Koodii mirkaneessaa yeroo tokkoo (OTP) SMS dhaan argachuuf lakkoofsa mobaayilaa Itoophiyaa galchi.",
+    "phoneLabel": "Lakkoofsa Mobaayilaa Itoophiyaa",
+    "phonePlaceholder": "911 000 001 ykn 0911 000 001",
+    "phoneHint": "Lakkoofsa kee ofumaan +251 waliin sirreessina.",
+    "requestOtp": "Koodii Mirkaneessaa Ergi",
+    "requestingOtp": "Koodii ergaa jira...",
+    "otpSentSuccess": "Koodiin mirkaneessaa ergameera. Ergaa SMS kee ilaali.",
+    "sessionExpiredNotice": "Yeroon seensaa kee xumurameera. Maaloo irra deebi'ii seeni.",
+    "otpTitle": "Lakkoofsa Bilbilaa Mirkaneessi",
+    "otpSubtitle": "Koodii dijitii 6 ergame galchi gara",
+    "otpInputLabel": "Koodii mirkaneessaa dijitii 6",
+    "otpDigitLabel": "Dijitii OTP",
+    "verifyOtp": "Mirkaneessi & Itti Fufi",
+    "verifyingOtp": "Mirkaneessaa jira...",
+    "resendCode": "Koodii irra deebi'ii ergi",
+    "resendIn": "Irra deebi'ii erguuf",
+    "seconds": "s",
+    "resendingCode": "Koodii haaraa ergaa jira...",
+    "resendSuccess": "Koodiin mirkaneessaa haaraan ergameera.",
+    "changePhone": "Lakkoofsa bilbilaa jijjiiri",
+    "verifiedSuccess": "Lakkoofsi bilbilaa mirkanaa'eera. Dabarsaa jira...",
+    "contractNotice": "Backend POST /api/v1/auth/otp/request fi POST /api/v1/auth/otp/verify waliin walqunnama.",
+    "errors": {
+      "phoneRequired": "Maaloo lakkoofsa bilbilaa Itoophiyaa galchi.",
+      "phoneInvalid": "Lakkoofsa mobaayilaa sirrii +251 9 ykn +251 7 jalqabu galchi.",
+      "otpRequired": "Maaloo koodii mirkaneessaa dijitii 6 galchi.",
+      "otpIncomplete": "Dijitiiwwan 6 hunda guuti.",
+      "otpInvalid": "Koodiin galchite sirrii miti. Irra deebi'ii yaali.",
+      "otpExpired": "Yeroon koodii kanaa darbeera. Koodii haaraa gaafadhu.",
+      "rateLimited": "Yaalii baay'ee taasifameera. Maaloo xiqqoo eegiitii irra deebi'ii yaali.",
+      "endpointUnavailable": "Tajaajilli mirkaneessaa ammayyuu sarvara backend (/api/v1/auth/*) irratti hin qophoofne.",
+      "requestFailed": "Koodii mirkaneessaa erguun hin danda'amne. Irra deebi'ii yaali.",
+      "verifyFailed": "Koodii mirkaneessuun hin danda'amne. Irra deebi'ii yaali.",
+      "networkError": "Dogoggora neetworkii. Qunnamtii kee fi sarvara backend mirkaneessi.",
+      "timeout": "Gaaffiin yeroon irra darbeera. Irra deebi'ii yaali."
+    }
+  },
+  "kyc": {
+    "title": "Mirkaneessa Eenyummaa (KYC)",
+    "subtitle": "Garee Iqubii seenuuf fi kaffaltii argachuuf Waraqaa Eenyummaa Biyyaalessaa ykn Fayda mirkaneessi.",
+    "instructionsTitle": "Osoo hin fe'in dura",
+    "instructions": [
+      "Suuraa ifaa ykn PDF Waraqaa Eenyummaa Biyyaalessaa Itoophiyaa ykn Fayda fe'i.",
+      "Faayiloota hayyamaman: JPG, PNG, ykn PDF (hanga 5 MB — yeroof hanga waliigalteen backend mirkanaa'utti).",
+      "Sanadoonni kee nageenyaan gara /api/v1/auth/kyc ergamu; kuusaa braawzaraa keessatti hin kuufaman."
+    ],
+    "fullNameLabel": "Maqaa Guutuu Seeraa",
+    "fullNamePlaceholder": "Abebe Kebede",
+    "docTypeLabel": "Gosa Sanada Eenyummaa",
+    "idNumberLabel": "Lakkoofsa Eenyummaa Biyyaalessaa / Fayda",
+    "idNumberPlaceholder": "Lakkoofsa eenyummaa kee galchi",
+    "docFileLabel": "Faayila Sanada Eenyummaa",
+    "chooseFile": "Sanada eenyummaa filadhu",
+    "replaceFile": "Sanada jijjiiri",
+    "removeFile": "Haqi",
+    "previewTitle": "Mul'ata duraa sanada filatamee",
+    "pdfPreviewLabel": "Sanada PDF fe'amuuf qophaa'e",
+    "dropHint": "JPG, PNG, ykn PDF hanga 5 MB",
+    "submitKyc": "Mirkaneessaaf Ergi",
+    "submittingKyc": "Sanadoota ergaa jira...",
+    "submittedSuccess": "Sanadoonni KYC kee gamaaggamaaf ergamaniiru.",
+    "resubmitButton": "Sanadoota Haaromsii Irra Deebi'ii Ergi",
+    "goToDashboard": "Gara Daashboordii Miseensaa Itti Fufi",
+    "statusLabel": "Haala KYC Ammaa",
+    "authRequiredNotice": "Sanadoota KYC erguu dura maaloo OTP bilbilaatiin seeni.",
+    "docTypes": {
+      "fayda": "Waraqaa Eenyummaa Dijitaalaa Fayda",
+      "national": "Waraqaa Eenyummaa Biyyaalessaa / Qabalee"
+    },
+    "statuses": {
+      "NONE": {
+        "badge": "NONE",
+        "title": "Ammayyuu Hin Ergamne",
+        "description": "Eenyummaan kee akka mirkanaa'uuf Waraqaa Eenyummaa Biyyaalessaa ykn Fayda armaan gaditti galchi."
+      },
+      "PENDING": {
+        "badge": "PENDING",
+        "title": "Mirkaneessi Gamaaggama Irra Jira",
+        "description": "Sanadoonni eenyummaa ergite gamaaggama bulchaa waltajjii eeggachaa jiru. Yommuu mirkanaa'u si beeksifna."
+      },
+      "VERIFIED": {
+        "badge": "VERIFIED",
+        "title": "Eenyummaan Mirkanaa'eera",
+        "description": "Mirkaneessi KYC kee xumurameera. Amma gareewwan Iqubii seenuu fi kaffaltii fudhachuu dandeessa."
+      },
+      "REJECTED": {
+        "badge": "REJECTED",
+        "title": "Mirkaneessi Sirreeffama Barbaada",
+        "description": "Iyyanni KYC kee duraanii fudhatama hin arganne. Sababa armaan gadii ilaaliitii sanada ifaa irra deebi'ii fe'i.",
+        "reasonLabel": "Sababa Fudhatama Dhabuu"
+      }
+    },
+    "errors": {
+      "fullNameRequired": "Maaloo maqaa guutuu waraqaa eenyummaa kee irratti argamu galchi.",
+      "idNumberRequired": "Maaloo lakkoofsa eenyummaa Biyyaalessaa ykn Fayda galchi.",
+      "fileRequired": "Maaloo faayila sanada eenyummaa fe'amu filadhu.",
+      "fileType": "Gosti faayilaa hin deeggaramu. JPG, PNG, ykn PDF fe'i.",
+      "fileSize": "Faayilli garmalee guddaadha. Hangi olaanaan hayyamamu 5 MB dha.",
+      "endpointUnavailable": "Tajaajilli KYC ammayyuu sarvara backend (/api/v1/auth/kyc) irratti hin qophoofne.",
+      "unauthorized": "Yeroon seensaa kee darbeera ykn hin seenne. Maaloo OTP bilbilaatiin irra deebi'ii seeni.",
+      "submitFailed": "Sanadoota KYC erguun hin danda'amne. Irra deebi'ii yaali."
+    }
+  },
+  "roles": {
+    "MEMBER": "Miseensa",
+    "GROUP_LEADER": "Dura Bu'aa (Sebsabi)",
+    "GROUP_TREASURER": "Qabduu Maallaqaa (Tsehafi)"
+  }
+}
