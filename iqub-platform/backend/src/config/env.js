@@ -14,6 +14,10 @@ const envSchema = z
     MONGODB_URI: z.string().trim().optional().default(''),
     UPSTASH_REDIS_REST_URL: z.string().trim().optional().default(''),
     UPSTASH_REDIS_REST_TOKEN: z.string().trim().optional().default(''),
+    JWT_ACCESS_SECRET: z.string().trim().optional().default(''),
+    JWT_REFRESH_SECRET: z.string().trim().optional().default(''),
+    KYC_ENCRYPTION_KEY: z.string().trim().optional().default(''),
+    KYC_SIGNING_SECRET: z.string().trim().optional().default(''),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === 'production') {
