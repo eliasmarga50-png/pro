@@ -44,17 +44,20 @@ export function HomeFoundationPage({ t }) {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="animate-float-slow mx-auto max-w-lg will-change-transform motion-reduce:animate-none">
-            <figure className="overflow-hidden rounded-b-[1.75rem] rounded-t-[3.5rem] border border-white/80 bg-white shadow-[0_22px_45px_-16px_rgba(0,0,0,0.4)]">
+          <div className="mx-auto max-w-lg [perspective:1100px]">
+            <figure className="animate-float-3d overflow-hidden rounded-b-[1.75rem] rounded-t-[3.5rem] border border-[#eab308] bg-white shadow-[0_24px_50px_-14px_rgba(0,0,0,0.45)] will-change-transform [transform-style:preserve-3d] motion-reduce:animate-none">
               <div className="p-2.5 pb-0">
-                <div className="relative overflow-hidden rounded-b-[1.25rem] rounded-t-[3rem] bg-[#064e3b]">
+                <div className="relative overflow-hidden rounded-b-[1.25rem] rounded-t-[3rem] border border-[#eab308] bg-[#064e3b]">
                   <img
                     src={communityImage}
                     alt={t('home.communityImageAlt')}
                     className="aspect-[4/3] w-full object-cover object-center"
                   />
 
-                  <div className="absolute left-3.5 top-3.5 inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur-sm">
+                  <div
+                    style={{ transform: 'translateZ(20px)' }}
+                    className="absolute left-3.5 top-3.5 inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur-sm"
+                  >
                     <IqubLogo variant="primary" alt="" className="h-6 w-auto" />
                     <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-emerald-900">
                       {t('app.brandTagline')}
@@ -65,7 +68,10 @@ export function HomeFoundationPage({ t }) {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent"
                   />
-                  <p className="absolute bottom-2.5 left-4 right-4 text-xs font-semibold text-white drop-shadow sm:text-sm">
+                  <p
+                    style={{ transform: 'translateZ(14px)' }}
+                    className="absolute bottom-2.5 left-4 right-4 text-xs font-semibold text-white drop-shadow sm:text-sm"
+                  >
                     {t('home.communityImageLabel')}
                   </p>
                 </div>
