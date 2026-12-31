@@ -9,13 +9,18 @@ describe('App foundation and localization', () => {
     window.history.pushState({}, '', '/');
   });
 
-  it('renders clean home page without onboarding filler and switches languages across en, am, and om', async () => {
+  it('renders clean home page with Create Account and Sign In paths and switches languages across en, am, and om', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     expect(
       screen.getByRole('heading', { name: /welcome to digital ethiopian iqub/i })
     ).toBeInTheDocument();
+    expect(screen.queryByText(/new to iqub\?/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/already have an account\?/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^register$/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^create account$/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^sign in$/i })).toBeInTheDocument();
     expect(screen.queryByText(/how onboarding works/i)).not.toBeInTheDocument();
 
     const desktopLangSelect = screen.getAllByLabelText(/language/i)[1];

@@ -1,6 +1,12 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { KYC_STATUSES } from '../../config/constants';
-import { clearSession, restoreSession } from '../../services/authService';
+import {
+  clearSession,
+  getAccessToken,
+  logoutSession,
+  refreshSession,
+  restoreSession,
+} from '../../services/authService';
 import { setStoredSession } from '../../services/storageService';
 
 const AuthContext = createContext(null);
@@ -11,13 +17,54 @@ export function AuthProvider({ children }) {
     return stored ? stored.user : null;
   });
   const [pendingPhone, setPendingPhone] = useState('');
+  const [pendingFullName, setPendingFullName] = useState('');
+  const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
   const [otpCooldownUntil, setOtpCooldownUntil] = useState(0);
+  const [sessionExpired, setSessionExpired] = useState(false);
+
+  // Silently refresh the in-memory JWT access token on reload when a user profile exists.
+  useEffect(() => {
+    let active = true;
+    const stored = restoreSession();
+    if (!stored || !stored.user || getAccessToken()) {
+      return undefined;
+    }
+
+    refreshSession()
+      .then((result) => {
+        if (active && result && result.user) {
+          setUser(result.user);
+          setSessionExpired(false);
+        }
+      })
+      .catch((err) => {
+        if (active && err && err.status === 401) {
+          clearSession();
+          setUser(null);
+          setSessionExpired(true);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const beginOtpFlow = useCallback(({ phoneNumber, mode = 'login', fullName = '' }) => {
+    setPendingPhone(phoneNumber);
+    setAuthMode(mode);
+    setPendingFullName(mode === 'register' ? String(fullName || '').trim() : '');
+    setSessionExpired(false);
+  }, []);
 
   const completeLogin = useCallback((nextUser) => {
     setUser(nextUser);
     setStoredSession({ user: nextUser });
     setPendingPhone('');
+    setPendingFullName('');
+    setAuthMode('login');
     setOtpCooldownUntil(0);
+    setSessionExpired(false);
   }, []);
 
   const updateKycStatus = useCallback((kycStatus, extras = {}) => {
@@ -35,11 +82,14 @@ export function AuthProvider({ children }) {
     });
   }, []);
 
-  const logout = useCallback(() => {
-    clearSession();
+  const logout = useCallback(async () => {
+    await logoutSession();
     setUser(null);
     setPendingPhone('');
+    setPendingFullName('');
+    setAuthMode('login');
     setOtpCooldownUntil(0);
+    setSessionExpired(false);
   }, []);
 
   const value = useMemo(
@@ -48,13 +98,28 @@ export function AuthProvider({ children }) {
       isAuthenticated: Boolean(user),
       pendingPhone,
       setPendingPhone,
+      pendingFullName,
+      authMode,
+      sessionExpired,
+      beginOtpFlow,
       otpCooldownUntil,
       setOtpCooldownUntil,
       completeLogin,
       updateKycStatus,
       logout,
     }),
-    [user, pendingPhone, otpCooldownUntil, completeLogin, updateKycStatus, logout]
+    [
+      user,
+      pendingPhone,
+      pendingFullName,
+      authMode,
+      sessionExpired,
+      beginOtpFlow,
+      otpCooldownUntil,
+      completeLogin,
+      updateKycStatus,
+      logout,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

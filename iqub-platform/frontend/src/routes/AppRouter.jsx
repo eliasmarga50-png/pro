@@ -4,6 +4,7 @@ import { AppLayout } from '../components/layout/AppLayout';
 import { RoleGuard } from '../components/layout/RoleGuard';
 import { OtpVerifyPage } from '../features/auth/OtpVerifyPage';
 import { PhoneLoginPage } from '../features/auth/PhoneLoginPage';
+import { RegisterPage } from '../features/auth/RegisterPage';
 import { GroupAdminDashboardPage } from '../features/group-admin/GroupAdminDashboardPage';
 import { KycSubmissionPage } from '../features/kyc/KycSubmissionPage';
 import { HomeFoundationPage } from '../features/member/HomeFoundationPage';
@@ -15,6 +16,7 @@ export function AppRouter({ locale, setLocale, t }) {
       <Routes>
         <Route path={ROUTES.HOME} element={<HomeFoundationPage t={t} />} />
         <Route path={ROUTES.LOGIN} element={<PhoneLoginPage t={t} />} />
+        <Route path={ROUTES.REGISTER} element={<RegisterPage t={t} />} />
         <Route path={ROUTES.OTP_VERIFY} element={<OtpVerifyPage t={t} />} />
         <Route
           path={ROUTES.KYC}

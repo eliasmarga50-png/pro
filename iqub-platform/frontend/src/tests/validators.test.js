@@ -1,4 +1,5 @@
 import {
+  validateFullName,
   validateKycFile,
   validateKycForm,
   validateOtpCode,
@@ -6,6 +7,28 @@ import {
 } from '../utils/validators';
 
 describe('HW2 validators', () => {
+  it('validates registration full name', () => {
+    expect(validateFullName('')).toEqual({
+      isValid: false,
+      errorKey: 'auth.errors.fullNameRequired',
+      value: '',
+    });
+    expect(validateFullName('A')).toEqual({
+      isValid: false,
+      errorKey: 'auth.errors.fullNameTooShort',
+      value: 'A',
+    });
+    expect(validateFullName('A'.repeat(121))).toEqual({
+      isValid: false,
+      errorKey: 'auth.errors.fullNameTooLong',
+      value: 'A'.repeat(121),
+    });
+    expect(validateFullName('  Abebe Kebede  ')).toEqual({
+      isValid: true,
+      errorKey: null,
+      value: 'Abebe Kebede',
+    });
+  });
   it('validates Ethiopian (+251) and Burundi (+257) phone inputs', () => {
     expect(validatePhoneInput('', 'ET')).toEqual({
       isValid: false,

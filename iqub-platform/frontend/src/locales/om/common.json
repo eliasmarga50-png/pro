@@ -7,6 +7,7 @@
   },
   "nav": {
     "home": "Fuula Duraa",
+    "register": "Galmee",
     "login": "Seensa",
     "kyc": "Mirkaneessa KYC",
     "member": "Miseensa (Abal)",
@@ -31,9 +32,13 @@
   "home": {
     "title": "Baga gara Iqubii Dijitaalaa Itoophiyaatti nagaan dhuftan",
     "description": "Iqubiin Dijitaalaa Itoophiyaa aadaa qusannoo hawaasaa amanamaa Birrii Itoophiyaatiin (ETB) kallattiin braawzara bilbilaa ykn kompiitaraa irratti fida. Telebirr, Chapa, ykn nagahee baankitiin salphaatti kaffalaatii, kaffaltii hundaa leejarii waliinii ifaa fi hin jijjiiramne keessatti hordofaa. Carraa dijitaalaa haqa-qabeessa fi yaadachiisa saffisaan miseensi hundi amantaa guutuudhaan qusata.",
+    "newUserLabel": "Iqubii dhaaf haaraa dhaa?",
+    "existingUserLabel": "Herrega qabdaa?",
+    "createAccountCta": "Herrega Uumi",
     "signInCta": "Seeni",
     "kycCta": "Mirkaneessa KYC Xumuri",
     "dashboardCta": "Gara Daashboordii Miseensaa Deemi",
+    "groupAdminCta": "Gara Daashboordii Bulchiinsa Garee Deemi",
     "communityImageAlt": "Miseensonni hawaasa Itoophiyaa waliin ta'uun bilbila isaanitiin Iqubii Dijitaalaa gammachuudhaan fayyadamaa",
     "communityImageLabel": "Qusannoo Iqubii Hawaasaa • Onlaayinii ETB dhaan",
     "communityCaptionTitle": "Iqubii Dijitaalaa Itoophiyaa Irratti Waliin Qusadhaa",
@@ -62,6 +67,18 @@
   "auth": {
     "loginTitle": "Baga Nagaan Deebitan",
     "loginSubtitle": "Qusannoo kee bulchuuf fi hawaasa Iqubii kee waliin qunnamtii qabaachuuf herrega Iqubii keetti seeni.",
+    "registerBadge": "Herrega Haaraa",
+    "registerTitle": "Herrega Kee Uumi",
+    "registerSubtitle": "Iqubii Dijitaalaa Itoophiyaatiin jalqabuuf maqaa guutuu fi lakkoofsa bilbilaa kee galchi.",
+    "fullNameLabel": "Maqaa Guutuu",
+    "fullNamePlaceholder": "Abebe Kebede",
+    "registerButton": "Herrega Uumi",
+    "registerOtpNotice": "Lakkoofsa bilbilaa kee koodii SMS dijitii 6 n mirkaneessinee, gara mirkaneessa KYC si geessina.",
+    "noAccountPrompt": "Iqubii dhaaf haaraa dhaa?",
+    "createAccountLink": "Herrega uumi",
+    "haveAccountPrompt": "Herrega qabdaa?",
+    "signInLink": "Seeni",
+    "backToRegister": "Odeeffannoo galmee sirreessi",
     "brandMessage": "Qusannoo Iqubii nageenya qabu, ifa ta'ee fi dhala irraa bilisa hawaasa keetiif qophaa'e.",
     "countryCodeLabel": "Koodii biyyaa",
     "phoneLabel": "Lakkoofsa Bilbilaa",
@@ -88,12 +105,16 @@
     "verifiedSuccess": "Lakkoofsi bilbilaa mirkanaa'eera. Dabarsaa jira...",
     "errors": {
       "phoneRequired": "Maaloo lakkoofsa bilbilaa kee galchi.",
+      "fullNameRequired": "Maaloo maqaa guutuu kee galchi.",
+      "fullNameTooShort": "Maqaan guutuun yoo xiqqaate arfii 2 ta'uu qaba.",
+      "fullNameTooLong": "Maqaan guutuun arfii 120 caaluu hin danda'u.",
       "phoneInvalidET": "Lakkoofsa mobaayilaa Itoophiyaa sirrii dijitii 9 (9 ykn 7 jalqabu, 0 malee) galchi.",
       "phoneInvalidBI": "Lakkoofsa mobaayilaa Burundii sirrii dijitii 8 ykn 9 (7 ykn 6 jalqabu) galchi.",
       "otpRequired": "Maaloo koodii mirkaneessaa dijitii 6 galchi.",
       "otpIncomplete": "Dijitiiwwan 6 hunda guuti.",
       "otpInvalid": "Koodiin galchite sirrii miti. Irra deebi'ii yaali.",
       "otpExpired": "Yeroon koodii kanaa darbeera. Koodii haaraa gaafadhu.",
+      "accountDisabled": "Herregni kun cufameera. Maaloo tajaajila deeggarsaa qunnami.",
       "rateLimited": "Yaalii baay'ee taasifameera. Maaloo xiqqoo eegiitii irra deebi'ii yaali.",
       "endpointUnavailable": "Tajaajilli mirkaneessaa yeroof hin argamu. Maaloo booda irra deebi'ii yaali.",
       "requestFailed": "Koodii mirkaneessaa erguun hin danda'amne. Irra deebi'ii yaali.",
@@ -108,7 +129,7 @@
     "instructionsTitle": "Osoo hin fe'in dura",
     "instructions": [
       "Suuraa ifaa ykn PDF Waraqaa Eenyummaa Biyyaalessaa Itoophiyaa ykn Fayda fe'i.",
-      "Faayiloota hayyamaman: JPG, PNG, ykn PDF (hanga 5 MB — yeroof hanga waliigalteen backend mirkanaa'utti).",
+      "Faayiloota hayyamaman: JPG, PNG, WEBP, ykn PDF (hanga 5 MB — yeroof hanga waliigalteen backend mirkanaa'utti).",
       "Sanadoonni kee nageenyaan gara /api/v1/auth/kyc ergamu; kuusaa braawzaraa keessatti hin kuufaman."
     ],
     "fullNameLabel": "Maqaa Guutuu Seeraa",
@@ -122,7 +143,7 @@
     "removeFile": "Haqi",
     "previewTitle": "Mul'ata duraa sanada filatamee",
     "pdfPreviewLabel": "Sanada PDF fe'amuuf qophaa'e",
-    "dropHint": "JPG, PNG, ykn PDF hanga 5 MB",
+    "dropHint": "JPG, PNG, WEBP, ykn PDF hanga 5 MB",
     "submitKyc": "Mirkaneessaaf Ergi",
     "submittingKyc": "Sanadoota ergaa jira...",
     "submittedSuccess": "Sanadoonni KYC kee gamaaggamaaf ergamaniiru.",
@@ -132,7 +153,9 @@
     "authRequiredNotice": "Sanadoota KYC erguu dura maaloo OTP bilbilaatiin seeni.",
     "docTypes": {
       "fayda": "Waraqaa Eenyummaa Dijitaalaa Fayda",
-      "national": "Waraqaa Eenyummaa Biyyaalessaa / Qabalee"
+      "national": "Waraqaa Eenyummaa Biyyaalessaa / Qabalee",
+      "passport": "Paaspoortii",
+      "drivingLicense": "Hayyama Konkolaachisaa"
     },
     "statuses": {
       "NONE": {
@@ -161,7 +184,7 @@
       "fullNameRequired": "Maaloo maqaa guutuu waraqaa eenyummaa kee irratti argamu galchi.",
       "idNumberRequired": "Maaloo lakkoofsa eenyummaa Biyyaalessaa ykn Fayda galchi.",
       "fileRequired": "Maaloo faayila sanada eenyummaa fe'amu filadhu.",
-      "fileType": "Gosti faayilaa hin deeggaramu. JPG, PNG, ykn PDF fe'i.",
+      "fileType": "Gosti faayilaa hin deeggaramu. JPG, PNG, WEBP, ykn PDF fe'i.",
       "fileSize": "Faayilli garmalee guddaadha. Hangi olaanaan hayyamamu 5 MB dha.",
       "endpointUnavailable": "Tajaajilli KYC ammayyuu sarvara backend (/api/v1/auth/kyc) irratti hin qophoofne.",
       "unauthorized": "Yeroon seensaa kee darbeera ykn hin seenne. Maaloo OTP bilbilaatiin irra deebi'ii seeni.",

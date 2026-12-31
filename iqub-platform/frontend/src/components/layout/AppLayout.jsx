@@ -13,8 +13,8 @@ export function AppLayout({ locale, setLocale, t, children }) {
     user &&
     (user.groupRole === GROUP_ROLES.GROUP_LEADER || user.groupRole === GROUP_ROLES.GROUP_TREASURER);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate(ROUTES.LOGIN);
   };
 
@@ -69,9 +69,14 @@ export function AppLayout({ locale, setLocale, t, children }) {
                 {t('nav.home')}
               </NavLink>
               {!isAuthenticated ? (
-                <NavLink to={ROUTES.LOGIN} className={navLinkClass}>
-                  {t('nav.login')}
-                </NavLink>
+                <>
+                  <NavLink to={ROUTES.REGISTER} className={navLinkClass}>
+                    {t('nav.register')}
+                  </NavLink>
+                  <NavLink to={ROUTES.LOGIN} className={navLinkClass}>
+                    {t('nav.login')}
+                  </NavLink>
+                </>
               ) : (
                 <>
                   <NavLink to={ROUTES.KYC} className={navLinkClass}>

@@ -15,6 +15,20 @@ export function validatePhoneInput(rawValue, countryCode = DEFAULT_COUNTRY_CODE)
   return { isValid: true, errorKey: null, normalized };
 }
 
+export function validateFullName(rawValue) {
+  const trimmed = String(rawValue || '').trim();
+  if (!trimmed) {
+    return { isValid: false, errorKey: 'auth.errors.fullNameRequired', value: '' };
+  }
+  if (trimmed.length < 2) {
+    return { isValid: false, errorKey: 'auth.errors.fullNameTooShort', value: trimmed };
+  }
+  if (trimmed.length > 120) {
+    return { isValid: false, errorKey: 'auth.errors.fullNameTooLong', value: trimmed };
+  }
+  return { isValid: true, errorKey: null, value: trimmed };
+}
+
 export function validateOtpCode(rawCode, requiredLength = OTP_CONFIG.LENGTH) {
   const code = String(rawCode || '').trim();
   if (!code) {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { ChevronDown, Loader2, ShieldAlert, ShieldCheck } from 'lucide-react';
 import {
   DEFAULT_COUNTRY_CODE,
@@ -8,6 +8,7 @@ import {
   SUPPORTED_COUNTRIES,
 } from '../../config/constants';
 import { requestOtp } from '../../services/authService';
+import { getPostAuthRoute } from '../../utils/authNavigation';
 import {
   formatLocalPhoneInput,
   getCountryByPhone,
@@ -43,7 +44,8 @@ function resolveRequestOtpError(err, t) {
 
 export function PhoneLoginPage({ t }) {
   const navigate = useNavigate();
-  const { pendingPhone, setPendingPhone, setOtpCooldownUntil } = useAuth();
+  const { user, isAuthenticated, pendingPhone, sessionExpired, beginOtpFlow, setOtpCooldownUntil } =
+    useAuth();
 
   const initialCountry = pendingPhone
     ? getCountryByPhone(pendingPhone)
@@ -61,6 +63,10 @@ export function PhoneLoginPage({ t }) {
   const [validationError, setValidationError] = useState('');
   const [apiError, setApiError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  if (isAuthenticated) {
+    return <Navigate to={getPostAuthRoute(user)} replace />;
+  }
 
   const selectedCountry = getCountryConfig(countryCode);
   const localDigits = sanitizeLocalPhoneInput(phoneInput, countryCode);
@@ -114,9 +120,9 @@ export function PhoneLoginPage({ t }) {
 
     try {
       await requestOtp(result.normalized);
-      setPendingPhone(result.normalized);
+      beginOtpFlow({ phoneNumber: result.normalized, mode: 'login' });
       setOtpCooldownUntil(Date.now() + OTP_CONFIG.RESEND_COOLDOWN_SECONDS * 1000);
-      navigate(ROUTES.OTP_VERIFY, { state: { otpSent: true } });
+      navigate(ROUTES.OTP_VERIFY, { state: { otpSent: true, mode: 'login' } });
     } catch (err) {
       setApiError(resolveRequestOtpError(err, t));
     } finally {
@@ -156,6 +162,16 @@ export function PhoneLoginPage({ t }) {
                 {t('auth.loginSubtitle')}
               </p>
             </header>
+
+            {sessionExpired ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="mb-5 rounded-control border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
+              >
+                {t('auth.sessionExpiredNotice')}
+              </div>
+            ) : null}
 
             <form onSubmit={handleSubmit} noValidate className="space-y-6">
               <div>
@@ -266,6 +282,13 @@ export function PhoneLoginPage({ t }) {
                 <ShieldCheck className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                 <span>{t('auth.otpNotice')}</span>
               </p>
+
+              <div className="border-t border-slate-200 pt-4 text-center text-sm text-slate-600 lg:text-left">
+                <span>{t('auth.noAccountPrompt')} </span>
+                <Link to={ROUTES.REGISTER} className="font-semibold text-brand hover:underline">
+                  {t('auth.createAccountLink')}
+                </Link>
+              </div>
             </form>
           </div>
         </div>

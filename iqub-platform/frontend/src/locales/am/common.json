@@ -7,6 +7,7 @@
   },
   "nav": {
     "home": "መነሻ",
+    "register": "ምዝገባ",
     "login": "መግቢያ",
     "kyc": "KYC ማረጋገጫ",
     "member": "አባል (Abal)",
@@ -31,9 +32,13 @@
   "home": {
     "title": "እንኳን ወደ ዲጂታል የኢትዮጵያ እቁብ በደህና መጡ",
     "description": "ዲጂታል የኢትዮጵያ እቁብ የታመነውን የማህበረሰብ ቁጠባ ባህል በኢትዮጵያ ብር (ETB) በቀጥታ ከስልክዎ ወይም ከኮምፒውተርዎ ብራውዘር ላይ ያመጣል። በቴሌብር፣ በቻፓ ወይም በባንክ ማስተላለፊያ ደረሰኝ በቀላሉ ይክፈሉና እያንዳንዱን ክፍያ በግልጽና በማይለወጥ የጋራ ሌጀር ውስጥ ይከታተሉ። ፍትሃዊና አውቶማቲክ ዲጂታል እጣዎችን እንዲሁም ፈጣን ማሳሰቢያዎችን በመጠቀም ሁሉም አባል በሙሉ መተማመን ይቆጥባል።",
+    "newUserLabel": "ለእቁብ አዲስ ነዎት?",
+    "existingUserLabel": "መለያ አለዎት?",
+    "createAccountCta": "መለያ ፍጠር",
     "signInCta": "ይግቡ",
     "kycCta": "የKYC ማረጋገጫ ያጠናቅቁ",
     "dashboardCta": "ወደ አባል ዳሽቦርድ ይሂዱ",
+    "groupAdminCta": "ወደ ቡድን አስተዳደር ዳሽቦርድ ይሂዱ",
     "communityImageAlt": "የኢትዮጵያ ማህበረሰብ አባላት በስልካቸው ዲጂታል እቁብን በደስታ ሲጠቀሙ",
     "communityImageLabel": "የማህበረሰብ እቁብ ቁጠባ • በETB በኦንላይን",
     "communityCaptionTitle": "በዲጂታል የኢትዮጵያ እቁብ በጋራ ይቆጥቡ",
@@ -62,6 +67,18 @@
   "auth": {
     "loginTitle": "እንኳን በደህና ተመለሱ",
     "loginSubtitle": "ቁጠባዎን ለማስተዳደርና ከእቁብ ማህበረሰብዎ ጋር ለመገናኘት ወደ እቁብ መለያዎ ይግቡ።",
+    "registerBadge": "አዲስ መለያ",
+    "registerTitle": "መለያዎን ይፍጠሩ",
+    "registerSubtitle": "በዲጂታል የኢትዮጵያ እቁብ ለመጀመር ሙሉ ስምዎን እና ስልክ ቁጥርዎን ያስገቡ።",
+    "fullNameLabel": "ሙሉ ስም",
+    "fullNamePlaceholder": "አበበ ከበደ",
+    "registerButton": "መለያ ፍጠር",
+    "registerOtpNotice": "ስልክ ቁጥርዎን በባለ 6 አሃዝ SMS ኮድ እናረጋግጣለን፣ ከዚያም ወደ KYC ማረጋገጫ እንመራዎታለን።",
+    "noAccountPrompt": "ለእቁብ አዲስ ነዎት?",
+    "createAccountLink": "መለያ ይፍጠሩ",
+    "haveAccountPrompt": "መለያ አለዎት?",
+    "signInLink": "ይግቡ",
+    "backToRegister": "የምዝገባ መረጃ ያስተካክሉ",
     "brandMessage": "ለማህበረሰብዎ የተዘጋጀ አስተማማኝ፣ ግልጽ እና ከወለድ ነጻ የእቁብ ቁጠባ።",
     "countryCodeLabel": "የአገር መደወያ ኮድ",
     "phoneLabel": "ስልክ ቁጥር",
@@ -88,12 +105,16 @@
     "verifiedSuccess": "ስልክ ቁጥር ተረጋግጧል። በመቀጠል ላይ...",
     "errors": {
       "phoneRequired": "እባክዎ ስልክ ቁጥርዎን ያስገቡ።",
+      "fullNameRequired": "እባክዎ ሙሉ ስምዎን ያስገቡ።",
+      "fullNameTooShort": "ሙሉ ስም ቢያንስ 2 ፊደላት መሆን አለበት።",
+      "fullNameTooLong": "ሙሉ ስም ከ120 ፊደላት መብለጥ አይችልም።",
       "phoneInvalidET": "ያለ መሪ 0 በ9 ወይም በ7 የሚጀምር ትክክለኛ ባለ 9 አሃዝ የኢትዮጵያ ሞባይል ቁጥር ያስገቡ።",
       "phoneInvalidBI": "በ7 ወይም በ6 የሚጀምር ትክክለኛ ባለ 8 ወይም 9 አሃዝ የቡሩንዲ ሞባይል ቁጥር ያስገቡ።",
       "otpRequired": "እባክዎ ባለ 6 አሃዝ የማረጋገጫ ኮድ ያስገቡ።",
       "otpIncomplete": "ሁሉንም 6 አሃዞች ያስገቡ።",
       "otpInvalid": "የገባው ኮድ ትክክል አይደለም። እባክዎ ደግመው ይሞክሩ።",
       "otpExpired": "የማረጋገጫ ኮዱ ጊዜ አብቅቷል። አዲስ ኮድ ይጠይቁ።",
+      "accountDisabled": "ይህ መለያ ተሰናክሏል። እባክዎ ድጋፍ ሰጪን ያግኙ።",
       "rateLimited": "በጣም ብዙ ሙከራዎች ተደርገዋል። እባክዎ ትንሽ ይጠብቁና እንደገና ይሞክሩ።",
       "endpointUnavailable": "የማረጋገጫ አገልግሎት በአሁኑ ጊዜ አይገኝም። እባክዎ ቆይተው እንደገና ይሞክሩ።",
       "requestFailed": "የማረጋገጫ ኮድ መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
@@ -108,7 +129,7 @@
     "instructionsTitle": "ከመጫንዎ በፊት",
     "instructions": [
       "የኢትዮጵያ ብሔራዊ መታወቂያ ወይም የፋይዳ መታወቂያ ግልጽ ፎቶ ወይም PDF ይጫኑ።",
-      "የሚፈቀዱ ፋይሎች፦ JPG, PNG, ወይም PDF (ከፍተኛው 5 MB — የባክኤንድ ውል እስኪረጋገጥ ጊዜያዊ)።",
+      "የሚፈቀዱ ፋይሎች፦ JPG, PNG, WEBP, ወይም PDF (ከፍተኛው 5 MB — የባክኤንድ ውል እስኪረጋገጥ ጊዜያዊ)።",
       "ሰነዶችዎ በደህንነት ወደ /api/v1/auth/kyc ይላካሉ፤ በብራውዘር ማከማቻ ውስጥ አይቀመጡም።"
     ],
     "fullNameLabel": "ሙሉ ሕጋዊ ስም",
@@ -122,7 +143,7 @@
     "removeFile": "አስወግድ",
     "previewTitle": "የተመረጠው ሰነድ ቅድመ እይታ",
     "pdfPreviewLabel": "ለመላክ የተዘጋጀ PDF ሰነድ",
-    "dropHint": "JPG, PNG, ወይም PDF እስከ 5 MB",
+    "dropHint": "JPG, PNG, WEBP, ወይም PDF እስከ 5 MB",
     "submitKyc": "ለማረጋገጫ ላክ",
     "submittingKyc": "ሰነዶች በመላክ ላይ...",
     "submittedSuccess": "የKYC ሰነዶችዎ ለግምገማ ተልከዋል።",
@@ -132,7 +153,9 @@
     "authRequiredNotice": "የKYC ሰነዶችን ከመላክዎ በፊት እባክዎ በስልክ OTP ይግቡ።",
     "docTypes": {
       "fayda": "የፋይዳ ዲጂታል መታወቂያ",
-      "national": "የኢትዮጵያ ብሔራዊ / ቀበሌ መታወቂያ"
+      "national": "የኢትዮጵያ ብሔራዊ / ቀበሌ መታወቂያ",
+      "passport": "ፓስፖርት",
+      "drivingLicense": "የመንጃ ፈቃድ"
     },
     "statuses": {
       "NONE": {
@@ -161,7 +184,7 @@
       "fullNameRequired": "እባክዎ በመታወቂያዎ ላይ ያለውን ሙሉ ስም ያስገቡ።",
       "idNumberRequired": "እባክዎ የብሔራዊ ወይም የፋይዳ መታወቂያ ቁጥር ያስገቡ።",
       "fileRequired": "እባክዎ የሚጫን የመታወቂያ ሰነድ ፋይል ይምረጡ።",
-      "fileType": "የማይደገፍ የፋይል ዓይነት። JPG, PNG, ወይም PDF ይጫኑ።",
+      "fileType": "የማይደገፍ የፋይል ዓይነት። JPG, PNG, WEBP, ወይም PDF ይጫኑ።",
       "fileSize": "ፋይሉ በጣም ትልቅ ነው። ከፍተኛው መጠን 5 MB ነው።",
       "endpointUnavailable": "የKYC አገልግሎት ገና በባክኤንድ ሰርቨር (/api/v1/auth/kyc) ላይ አልተዘጋጀም።",
       "unauthorized": "የመግቢያ ጊዜዎ አብቅቷል ወይም አልገቡም። እባክዎ በስልክ OTP እንደገና ይግቡ።",

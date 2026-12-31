@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { KYC_STATUSES, OTP_CONFIG, ROUTES } from '../../config/constants';
 import { requestOtp, verifyOtp } from '../../services/authService';
+import { getPostAuthRoute } from '../../utils/authNavigation';
 import { formatCountdown } from '../../utils/formatters';
 import { maskPhoneNumber } from '../../utils/phone';
 import { validateOtpCode } from '../../utils/validators';
@@ -40,6 +41,9 @@ function resolveVerifyOtpError(err, t) {
   if (err.code === 'OTP_EXPIRED') {
     return t('auth.errors.otpExpired');
   }
+  if (err.code === 'ACCOUNT_DISABLED' || err.status === 403) {
+    return t('auth.errors.accountDisabled');
+  }
   if (err.status === 401 || err.code === 'INVALID_OTP') {
     return t('auth.errors.otpInvalid');
   }
@@ -71,7 +75,16 @@ function resolveResendError(err, t) {
 export function OtpVerifyPage({ t }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { pendingPhone, otpCooldownUntil, setOtpCooldownUntil, completeLogin } = useAuth();
+  const {
+    pendingPhone,
+    pendingFullName,
+    authMode,
+    otpCooldownUntil,
+    setOtpCooldownUntil,
+    completeLogin,
+  } = useAuth();
+  const isRegisterMode = authMode === 'register' || location.state?.mode === 'register';
+  const backRoute = isRegisterMode ? ROUTES.REGISTER : ROUTES.LOGIN;
 
   const [digits, setDigits] = useState(createEmptyDigits);
   const [validationError, setValidationError] = useState('');
@@ -193,14 +206,18 @@ export function OtpVerifyPage({ t }) {
     setIsVerifying(true);
 
     try {
-      const { user } = await verifyOtp(pendingPhone, otpCode);
+      const { user } = await verifyOtp(
+        pendingPhone,
+        otpCode,
+        isRegisterMode ? pendingFullName : ''
+      );
       setStatusMessage(t('auth.verifiedSuccess'));
       completeLogin(user);
 
-      if (user.kycStatus === KYC_STATUSES.VERIFIED) {
-        navigate(ROUTES.MEMBER_DASHBOARD, { replace: true });
-      } else {
+      if (user.kycStatus !== KYC_STATUSES.VERIFIED) {
         navigate(ROUTES.KYC, { replace: true });
+      } else {
+        navigate(getPostAuthRoute(user), { replace: true });
       }
     } catch (err) {
       setApiError(resolveVerifyOtpError(err, t));
@@ -339,11 +356,11 @@ export function OtpVerifyPage({ t }) {
           )}
 
           <Link
-            to={ROUTES.LOGIN}
+            to={backRoute}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            {t('auth.changePhone')}
+            {isRegisterMode ? t('auth.backToRegister') : t('auth.changePhone')}
           </Link>
         </div>
       </div>
