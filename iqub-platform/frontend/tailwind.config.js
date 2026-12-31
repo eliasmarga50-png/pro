@@ -32,13 +32,15 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         'float-slow': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
+          '0%, 100%': { transform: 'translate3d(0px, 0px, 0px) scale(1)' },
+          '25%': { transform: 'translate3d(6px, -10px, 0px) scale(1.01)' },
+          '50%': { transform: 'translate3d(0px, -14px, 0px) scale(1.015)' },
+          '75%': { transform: 'translate3d(-6px, -8px, 0px) scale(1.008)' },
         },
       },
       animation: {
         'fade-in-up': 'fade-in-up 0.35s ease-out both',
-        'float-slow': 'float-slow 5.5s ease-in-out infinite',
+        'float-slow': 'float-slow 6s ease-in-out infinite',
       },
     },
   },
