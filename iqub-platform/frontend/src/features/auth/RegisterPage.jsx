@@ -165,22 +165,22 @@ export function RegisterPage({ t }) {
     <section className="mx-auto w-full max-w-4xl py-2 sm:py-6 lg:py-10">
       <div className="animate-fade-in-up overflow-hidden rounded-panel border border-slate-200/80 bg-white shadow-card lg:grid lg:grid-cols-12">
         {/* Brand Panel */}
-        <aside className="relative flex flex-col items-center justify-center border-b border-neutral-700 bg-[#1f1f1f] px-6 py-8 text-center sm:px-10 sm:py-10 lg:col-span-5 lg:border-b-0 lg:border-r">
+        <aside className="relative flex flex-col items-center justify-center border-b border-teal-200/80 bg-gradient-to-br from-emerald-200 via-teal-200 to-sky-200 px-6 py-8 text-center sm:px-10 sm:py-10 lg:col-span-5 lg:border-b-0 lg:border-r">
           <div className="flex flex-col items-center">
-            <div className="rounded-panel bg-white p-4 shadow-md">
+            <div className="rounded-panel bg-white/95 p-4 shadow-md">
               <IqubLogo
                 variant="primary"
                 alt={t('app.brandTagline')}
                 className="h-24 w-auto sm:h-28 lg:h-32"
               />
             </div>
-            <p className="mt-5 max-w-[16rem] text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-slate-100">
+            <p className="mt-5 max-w-[16rem] text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-slate-800">
               {t('app.brandTagline')}
             </p>
           </div>
 
-          <div className="mt-6 hidden w-full max-w-[16rem] border-t border-white/15 pt-5 lg:block">
-            <p className="text-xs leading-relaxed text-slate-300">{t('auth.brandMessage')}</p>
+          <div className="mt-6 hidden w-full max-w-[16rem] border-t border-teal-900/15 pt-5 lg:block">
+            <p className="text-xs leading-relaxed text-slate-700">{t('auth.brandMessage')}</p>
           </div>
         </aside>
 
