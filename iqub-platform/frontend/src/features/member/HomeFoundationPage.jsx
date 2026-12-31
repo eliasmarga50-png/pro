@@ -47,7 +47,7 @@ export function HomeFoundationPage({ t }) {
           <div className="mx-auto max-w-lg [perspective:1100px]">
             <figure className="animate-float-3d overflow-hidden rounded-b-[1.75rem] rounded-t-[3.5rem] border border-[#eab308] bg-white shadow-[0_24px_50px_-14px_rgba(0,0,0,0.45)] will-change-transform [transform-style:preserve-3d] motion-reduce:animate-none">
               <div className="p-2.5 pb-0">
-                <div className="relative overflow-hidden rounded-b-[1.25rem] rounded-t-[3rem] border border-[#eab308] bg-[#064e3b]">
+                <div className="relative overflow-hidden rounded-b-[1.25rem] rounded-t-[3rem] border-[5px] border-[#eab308] bg-[#064e3b]">
                   <img
                     src={communityImage}
                     alt={t('home.communityImageAlt')}
