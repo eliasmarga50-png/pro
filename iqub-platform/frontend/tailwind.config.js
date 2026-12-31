@@ -31,9 +31,14 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(8px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        'float-slow': {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
       },
       animation: {
         'fade-in-up': 'fade-in-up 0.35s ease-out both',
+        'float-slow': 'float-slow 5.5s ease-in-out infinite',
       },
     },
   },
