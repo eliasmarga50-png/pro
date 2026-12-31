@@ -30,10 +30,11 @@
   },
   "home": {
     "title": "Baga gara Iqubii Dijitaalaa Itoophiyaatti nagaan dhuftan",
-    "description": "Gareewwan qusannoo Iqubii aadaa Itoophiyaa ETB dhaan nageenyaan braawzara mobaayilaa irraa bulchi.",
+    "description": "Iqubiin Dijitaalaa Itoophiyaa aadaa qusannoo hawaasaa amanamaa Birrii Itoophiyaatiin (ETB) kallattiin braawzara bilbilaa ykn kompiitaraa irratti fida. Telebirr, Chapa, ykn nagahee baankitiin salphaatti kaffalaatii, kaffaltii hundaa leejarii waliinii ifaa fi hin jijjiiramne keessatti hordofaa. Carraa dijitaalaa haqa-qabeessa fi yaadachiisa saffisaan miseensi hundi amantaa guutuudhaan qusata.",
     "signInCta": "Seeni",
     "kycCta": "Mirkaneessa KYC Xumuri",
-    "dashboardCta": "Gara Daashboordii Miseensaa Deemi"
+    "dashboardCta": "Gara Daashboordii Miseensaa Deemi",
+    "communityImageAlt": "Miseensonni hawaasa Itoophiyaa waliin ta'uun bilbila isaanitiin Iqubii Dijitaalaa gammachuudhaan fayyadamaa"
   },
   "member": {
     "title": "Daashboordii Miseensaa (Abal)",

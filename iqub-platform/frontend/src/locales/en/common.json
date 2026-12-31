@@ -30,10 +30,11 @@
   },
   "home": {
     "title": "Welcome to Digital Ethiopian Iqub",
-    "description": "Manage your traditional Ethiopian Iqub savings groups securely in ETB from your mobile browser.",
+    "description": "Digital Ethiopian Iqub brings the trusted tradition of community savings online in Ethiopian Birr (ETB) — right from your phone or computer browser. Contribute easily via Telebirr, Chapa, or bank-transfer receipts, and track every payment in one transparent, tamper-proof shared ledger. Enjoy fair, automated digital draws and instant reminders so every member saves with confidence and peace of mind.",
     "signInCta": "Sign In",
     "kycCta": "Complete KYC Verification",
-    "dashboardCta": "Go to Member Dashboard"
+    "dashboardCta": "Go to Member Dashboard",
+    "communityImageAlt": "Ethiopian community members happily using Digital Ethiopian Iqub together on their smartphones"
   },
   "member": {
     "title": "Member Dashboard (Abal)",
