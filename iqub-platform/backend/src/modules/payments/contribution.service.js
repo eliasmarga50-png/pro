@@ -170,7 +170,7 @@ class ContributionService {
               receiptUrl: fields.receiptUrl,
             },
           },
-          { new: true, runValidators: true },
+          { returnDocument: 'after', runValidators: true },
         ).lean();
       }
 
