@@ -25,13 +25,11 @@ function createApp(options = {}) {
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(createCorsMiddleware(options.allowedOrigins));
-
   // Payment webhooks need the raw body for signature checks, so they are
   // mounted before the JSON parser.
   if (options.webhookRouter) {
     app.use('/api/v1/webhooks', options.webhookRouter);
   }
-
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true }));
 
