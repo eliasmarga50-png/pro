@@ -2,10 +2,16 @@ const { Contribution: ContributionModel } = require('./contribution.model');
 const { AppError } = require('../../shared/errors');
 
 class ChapaWebhookService {
-  constructor({ chapa, Contribution = ContributionModel, resolver }) {
+  constructor({
+    chapa,
+    Contribution = ContributionModel,
+    resolver,
+    webhookLog = null,
+  }) {
     this.chapa = chapa;
     this.Contribution = Contribution;
     this.resolver = resolver;
+    this.webhookLog = webhookLog;
   }
 
   /**
@@ -35,16 +41,41 @@ class ChapaWebhookService {
       throw new AppError(400, 'INVALID_PAYLOAD', 'tx_ref is missing');
     }
 
-    const contribution = await this.Contribution.findOne({
-      providerRef: txRef,
-      method: 'CHAPA',
-    }).lean();
+    const eventType = payload.event || payload.type || 'unknown';
 
-    if (!contribution) {
-      return { outcome: 'UNKNOWN_REFERENCE' };
+    try {
+      const contribution = await this.Contribution.findOne({
+        providerRef: txRef,
+        method: 'CHAPA',
+      }).lean();
+
+      const result = contribution
+        ? await this.resolver.resolve(contribution)
+        : { outcome: 'UNKNOWN_REFERENCE' };
+
+      await this.logDelivery({ eventType, txRef, httpStatus: 200, ...result });
+      return result;
+    } catch (err) {
+      await this.logDelivery({
+        eventType,
+        txRef,
+        httpStatus: err.statusCode || 500,
+        outcome: err.code || 'ERROR',
+      });
+      throw err;
     }
+  }
 
-    return this.resolver.resolve(contribution);
+  async logDelivery({ eventType, txRef, httpStatus, outcome }) {
+    if (!this.webhookLog) return;
+
+    await this.webhookLog.record({
+      provider: 'CHAPA',
+      eventType,
+      reference: txRef,
+      httpStatus,
+      outcome,
+    });
   }
 }
 
