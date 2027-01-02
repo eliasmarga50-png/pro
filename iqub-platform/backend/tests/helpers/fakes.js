@@ -28,6 +28,13 @@ function matches(doc, filter) {
   });
 }
 
+function applyUpdate(doc, update) {
+  Object.assign(doc, update.$set);
+  for (const [key, amount] of Object.entries(update.$inc || {})) {
+    doc[key] = (doc[key] || 0) + amount;
+  }
+}
+
 function query(run) {
   const state = { sort: null, skip: 0, limit: Infinity };
   const q = {
@@ -107,11 +114,25 @@ function createFakeModel({ unique = [], failCreateWhen = null } = {}) {
       }),
     findOneAndUpdate: (filter, update, options = {}) =>
       query(() => {
-        const doc = store.find((d) => matches(d, filter));
-        if (!doc) return null;
+        let doc = store.find((d) => matches(d, filter));
+        const wantsAfter = options.new || options.returnDocument === 'after';
+
+        if (!doc) {
+          if (!options.upsert) return null;
+          const base = {};
+          for (const [key, value] of Object.entries(filter)) {
+            if (typeof value !== 'object' || isObjectId(value))
+              base[key] = value;
+          }
+          doc = model.seed(base);
+          const fresh = { ...doc };
+          applyUpdate(doc, update);
+          return wantsAfter ? doc : fresh;
+        }
+
         const before = { ...doc };
-        Object.assign(doc, update.$set);
-        return options.new ? doc : before;
+        applyUpdate(doc, update);
+        return wantsAfter ? doc : before;
       }),
     countDocuments: async (filter = {}) =>
       store.filter((doc) => matches(doc, filter)).length,

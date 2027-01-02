@@ -76,6 +76,30 @@ describe('createPaymentsModule', () => {
     expect(payments.apiRouters).toHaveLength(2);
   });
 
+  test('the admin reconciliation route needs only requireSuperAdmin', () => {
+    const payments = createPaymentsModule({
+      config: loadPaymentsConfig({ CHAPA_SECRET_KEY: 'sk_test' }),
+      requireSuperAdmin: (_req, _res, next) => next(),
+      logger: quiet,
+    });
+
+    expect(payments.apiRouters).toHaveLength(1);
+    expect(payments.reconciliationService).toBeDefined();
+    expect(payments.progressService).toBeDefined();
+  });
+
+  test('all REST routes appear when auth, groups and super-admin are provided', () => {
+    const payments = createPaymentsModule({
+      config: loadPaymentsConfig({ CHAPA_SECRET_KEY: 'sk_test' }),
+      requireAuth: (_req, _res, next) => next(),
+      requireSuperAdmin: (_req, _res, next) => next(),
+      groupsPort: { findMembership: async () => null },
+      logger: quiet,
+    });
+
+    expect(payments.apiRouters).toHaveLength(3);
+  });
+
   test('startReconciler returns a stoppable job', () => {
     jest.useFakeTimers();
     const payments = createPaymentsModule({
