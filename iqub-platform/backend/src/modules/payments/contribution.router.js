@@ -10,7 +10,11 @@ function requireUser(req) {
 }
 
 /** `requireAuth` must set req.user = { id, platformRole } or respond 401. */
-function createContributionRouter({ contributionService, requireAuth }) {
+function createContributionRouter({
+  contributionService,
+  progressService = null,
+  requireAuth,
+}) {
   const router = express.Router();
 
   router.post(
@@ -52,6 +56,27 @@ function createContributionRouter({ contributionService, requireAuth }) {
       }
     },
   );
+
+  if (progressService) {
+    router.get(
+      '/cycles/:id/contributions/progress',
+      requireAuth,
+      async (req, res, next) => {
+        try {
+          const user = requireUser(req);
+          const { id } = idParamsSchema.parse(req.params);
+          const progress = await progressService.getProgressForMember({
+            cycleId: id,
+            userId: user.id,
+          });
+
+          return res.status(200).json({ progress });
+        } catch (err) {
+          return next(err);
+        }
+      },
+    );
+  }
 
   return router;
 }

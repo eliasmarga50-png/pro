@@ -17,12 +17,16 @@ class SettlementService {
     ledgerService,
     audit,
     runInTransaction,
+    progress = null,
+    logger = console,
   }) {
     this.Contribution = Contribution;
     this.Cycle = Cycle;
     this.ledgerService = ledgerService;
     this.audit = audit;
     this.runInTransaction = runInTransaction;
+    this.progress = progress;
+    this.logger = logger;
   }
 
   async settle({
@@ -32,11 +36,11 @@ class SettlementService {
     auditAction,
     auditMetadata = {},
   }) {
-    return this.runInTransaction(async (session) => {
+    const result = await this.runInTransaction(async (session) => {
       const verified = await this.Contribution.findOneAndUpdate(
         { _id: contributionId, status: { $in: allowedFrom } },
         { $set: { status: 'VERIFIED' } },
-        { new: true, ...sessionOptions(session) },
+        { returnDocument: 'after', ...sessionOptions(session) },
       ).lean();
 
       if (!verified) {
@@ -92,6 +96,25 @@ class SettlementService {
 
       return { settled: true, contribution: verified };
     });
+
+    if (result.settled) {
+      await this.refreshCycleReadiness(result.contribution.cycleId);
+    }
+
+    return result;
+  }
+
+  /** After a commit, see whether this payment completed the cycle. */
+  async refreshCycleReadiness(cycleId) {
+    if (!this.progress) return;
+
+    try {
+      await this.progress.markReadyIfComplete({ cycleId });
+    } catch (err) {
+      // The ledger is already correct; readiness is re-checked on the next
+      // payment and is enforced live by the draw endpoint anyway.
+      this.logger.error(`Could not update cycle readiness: ${err.message}`);
+    }
   }
 
   /** Marks a still-PENDING contribution REJECTED (failed or abandoned payment). */
@@ -100,7 +123,7 @@ class SettlementService {
       const rejected = await this.Contribution.findOneAndUpdate(
         { _id: contributionId, status: 'PENDING' },
         { $set: { status: 'REJECTED' } },
-        { new: true, ...sessionOptions(session) },
+        { returnDocument: 'after', ...sessionOptions(session) },
       ).lean();
 
       if (!rejected) {
