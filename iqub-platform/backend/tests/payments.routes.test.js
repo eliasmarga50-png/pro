@@ -11,13 +11,11 @@ const { oid } = require('./helpers/fakes');
 function requireAuth(req, res, next) {
   const id = req.headers['x-test-user'];
   if (!id) {
-    return res
-      .status(401)
-      .json({
-        code: 'UNAUTHENTICATED',
-        message: 'Login required',
-        details: [],
-      });
+    return res.status(401).json({
+      code: 'UNAUTHENTICATED',
+      message: 'Login required',
+      details: [],
+    });
   }
   req.user = { id, platformRole: 'USER' };
   return next();

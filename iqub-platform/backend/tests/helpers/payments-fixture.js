@@ -10,6 +10,15 @@ const {
 const {
   ContributionService,
 } = require('../../src/modules/payments/contribution.service');
+const {
+  ContributionProgressService,
+} = require('../../src/modules/payments/contribution-progress.service');
+const {
+  WebhookEventLog,
+} = require('../../src/modules/payments/webhook-event.service');
+const {
+  ReconciliationService,
+} = require('../../src/modules/payments/reconciliation.service');
 
 function makeGateway(overrides = {}) {
   return {
@@ -35,6 +44,8 @@ function buildFixture(options = {}) {
     failCreateWhen: options.failLedgerWhen,
   });
   const AuditLog = createFakeModel();
+  const WebhookEvent = createFakeModel();
+  const quietLogger = { error: jest.fn() };
   const runInTransaction = createFakeTransaction([
     Contribution,
     LedgerEntry,
@@ -59,18 +70,42 @@ function buildFixture(options = {}) {
     getContributionAmountETB: jest.fn(async () => 1000),
     calculatePenaltyETB: jest.fn(async () => 0),
     getCustomer: jest.fn(async () => ({ phoneNumber: '0911000000' })),
+    // Three members owe a contribution, so one payment never completes a cycle.
+    countActiveMembers: jest.fn(async () => 3),
+    getGroupNames: jest.fn(async (ids) =>
+      Object.fromEntries(ids.map((id) => [id, `Group ${id.slice(-4)}`])),
+    ),
   };
 
   const gateway = options.gateway || makeGateway();
   const gateways = { CHAPA: gateway };
 
   const ledgerService = new LedgerService({ LedgerEntry, groupsPort });
+  const progressService = new ContributionProgressService({
+    Contribution,
+    Cycle,
+    groupsPort,
+    audit,
+  });
   const settlement = new SettlementService({
     Contribution,
     Cycle,
     ledgerService,
     audit,
     runInTransaction,
+    progress: progressService,
+    logger: quietLogger,
+  });
+  const webhookLog = new WebhookEventLog({
+    WebhookEvent,
+    now: clock.now,
+    logger: quietLogger,
+  });
+  const reconciliationService = new ReconciliationService({
+    Contribution,
+    Cycle,
+    WebhookEvent,
+    groupsPort,
   });
   const resolver = new PaymentResolver({
     gateways,
@@ -99,7 +134,12 @@ function buildFixture(options = {}) {
     Cycle,
     LedgerEntry,
     AuditLog,
+    WebhookEvent,
+    quietLogger,
     groupsPort,
+    progressService,
+    webhookLog,
+    reconciliationService,
     gateway,
     gateways,
     clock,

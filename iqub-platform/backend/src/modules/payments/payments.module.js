@@ -13,21 +13,31 @@ const { createWebhookRouter } = require('./webhook.router');
 const { ContributionService } = require('./contribution.service');
 const { createContributionRouter } = require('./contribution.router');
 const { Reconciler, startReconcileJob } = require('./reconciler');
+const { WebhookEventLog } = require('./webhook-event.service');
+const {
+  ContributionProgressService,
+} = require('./contribution-progress.service');
+const { ReconciliationService } = require('./reconciliation.service');
+const { createReconciliationRouter } = require('./reconciliation.router');
 
 /**
  * Wires the payments + ledger feature together.
  *
  * Works today without other modules: the Chapa webhook and the reconciler.
- * The REST routes (contributions, receipt review, ledger) need two things
- * from teammates and are only built when both are passed in:
- *   - requireAuth:  auth middleware that sets req.user = { id, platformRole }
- *   - groupsPort:   see ContributionService for the methods it must provide
+ * The REST routes need things from teammates and are only built when given:
+ *   - requireAuth + groupsPort: contributions, receipt review, ledger, progress
+ *     (groupsPort methods are listed in ContributionService and
+ *     ContributionProgressService)
+ *   - requireSuperAdmin: GET /api/v1/admin/reconciliation
+ *     (payoutsPort.listRetryPending adds RETRY_PENDING payouts to it)
  * Extra gateways (e.g. Telebirr) can be passed in `gateways`.
  */
 function createPaymentsModule({
   config = loadPaymentsConfig(),
   requireAuth,
+  requireSuperAdmin,
   groupsPort,
+  payoutsPort,
   gateways: extraGateways = {},
   runInTransaction = defaultRunInTransaction,
   audit = createAuditRecorder(),
@@ -46,10 +56,16 @@ function createPaymentsModule({
   const gateways = { ...(chapa ? { CHAPA: chapa } : {}), ...extraGateways };
 
   const ledgerService = new LedgerService({ groupsPort });
+  const progressService = new ContributionProgressService({
+    groupsPort,
+    audit,
+  });
   const settlement = new SettlementService({
     ledgerService,
     audit,
     runInTransaction,
+    progress: progressService,
+    logger,
   });
   const resolver = new PaymentResolver({
     gateways,
@@ -65,7 +81,11 @@ function createPaymentsModule({
 
   const webhookRouter = chapa
     ? createWebhookRouter({
-        chapaWebhookService: new ChapaWebhookService({ chapa, resolver }),
+        chapaWebhookService: new ChapaWebhookService({
+          chapa,
+          resolver,
+          webhookLog: new WebhookEventLog({ logger }),
+        }),
       })
     : null;
 
@@ -78,18 +98,34 @@ function createPaymentsModule({
     returnUrlBase: config.frontendOrigin,
   });
 
-  const apiRouters =
-    requireAuth && groupsPort
-      ? [
-          createContributionRouter({ contributionService, requireAuth }),
-          createLedgerRouter({ ledgerService, requireAuth }),
-        ]
-      : [];
+  const reconciliationService = new ReconciliationService({
+    groupsPort,
+    payoutsPort,
+  });
+
+  const apiRouters = [];
+  if (requireAuth && groupsPort) {
+    apiRouters.push(
+      createContributionRouter({
+        contributionService,
+        progressService,
+        requireAuth,
+      }),
+      createLedgerRouter({ ledgerService, requireAuth }),
+    );
+  }
+  if (requireSuperAdmin) {
+    apiRouters.push(
+      createReconciliationRouter({ reconciliationService, requireSuperAdmin }),
+    );
+  }
 
   return {
     chapa,
     ledgerService,
     contributionService,
+    progressService,
+    reconciliationService,
     reconciler,
     webhookRouter,
     apiRouters,
