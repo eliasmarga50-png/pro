@@ -1,0 +1,1057 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Iqub Platform - Payments, Contributions and Ledger API",
+    "version": "1.0.0",
+    "description": "Contract for the data models, ledger, Chapa and reconciliation component (owner: Daniel Takela). All errors use { code, message, details }."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Contributions"
+    },
+    {
+      "name": "Ledger"
+    },
+    {
+      "name": "Webhooks"
+    },
+    {
+      "name": "Admin"
+    }
+  ],
+  "paths": {
+    "/cycles/{id}/contributions": {
+      "post": {
+        "tags": [
+          "Contributions"
+        ],
+        "summary": "Start a payment or submit a bank receipt",
+        "description": "Amount and penalty always come from the group's rules. For CHAPA/TELEBIRR the response includes a checkoutUrl. For BANK_TRANSFER a receiptUrl (https) is required.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Cycle id",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{24}$",
+              "example": "65a1b2c3d4e5f60718293a4b"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateContributionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Contribution created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateContributionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "NOT_A_GROUP_MEMBER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "CYCLE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CYCLE_NOT_OPEN, ALREADY_CONTRIBUTED or PAYMENT_IN_PROGRESS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "PAYMENT_METHOD_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "PAYMENT_GATEWAY_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cycles/{id}/contributions/progress": {
+      "get": {
+        "tags": [
+          "Contributions"
+        ],
+        "summary": "Contribution progress for a cycle (counts only)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Cycle id",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{24}$",
+              "example": "65a1b2c3d4e5f60718293a4b"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Progress",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "progress"
+                  ],
+                  "properties": {
+                    "progress": {
+                      "$ref": "#/components/schemas/Progress"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "NOT_A_GROUP_MEMBER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "CYCLE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contributions/{id}/verify": {
+      "patch": {
+        "tags": [
+          "Contributions"
+        ],
+        "summary": "Approve or reject a bank-transfer receipt",
+        "description": "Group leader or treasurer only. You cannot review your own receipt. Rejection requires a reason.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Contribution id",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{24}$",
+              "example": "65a1b2c3d4e5f60718293a4b"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyReceiptRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reviewed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "contribution"
+                  ],
+                  "properties": {
+                    "contribution": {
+                      "$ref": "#/components/schemas/Contribution"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR or NOT_A_MANUAL_RECEIPT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "INSUFFICIENT_GROUP_ROLE or SELF_VERIFICATION_FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "CONTRIBUTION_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CONTRIBUTION_NOT_PENDING",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/iqubs/{id}/ledger": {
+      "get": {
+        "tags": [
+          "Ledger"
+        ],
+        "summary": "Read-only group ledger",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Group id",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{24}$",
+              "example": "65a1b2c3d4e5f60718293a4b"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "cycleId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{24}$",
+              "example": "65a1b2c3d4e5f60718293a4b"
+            }
+          },
+          {
+            "name": "entryType",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/EntryType"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ledger page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "NOT_A_GROUP_MEMBER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/chapa": {
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Chapa payment webhook",
+        "description": "Public endpoint protected by the x-chapa-signature HMAC-SHA256 of the raw body. The payment is re-verified with Chapa before the ledger is credited. Duplicates return 200 and never double-credit. 503 asks Chapa to retry later.",
+        "parameters": [
+          {
+            "name": "x-chapa-signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "tx_ref"
+                ],
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "example": "charge.success"
+                  },
+                  "tx_ref": {
+                    "type": "string",
+                    "example": "IQ-3f2a9c"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "outcome"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "received"
+                      ]
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "VERIFIED",
+                        "ALREADY_VERIFIED",
+                        "STILL_PENDING",
+                        "AMOUNT_MISMATCH",
+                        "FAILED",
+                        "ABANDONED",
+                        "UNKNOWN_REFERENCE"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_PAYLOAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_SIGNATURE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "GATEWAY_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/reconciliation": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Payment monitoring data for the admin dashboard",
+        "description": "Super-Admin with MFA only.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "CHAPA",
+                "TELEBIRR"
+              ],
+              "default": "ALL"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reconciliation data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReconciliationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "details"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "VALIDATION_ERROR"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "EntryType": {
+        "type": "string",
+        "enum": [
+          "CONTRIBUTION",
+          "PENALTY",
+          "PAYOUT",
+          "CORRECTION"
+        ]
+      },
+      "PaymentMethod": {
+        "type": "string",
+        "enum": [
+          "CHAPA",
+          "TELEBIRR",
+          "BANK_TRANSFER"
+        ]
+      },
+      "CreateContributionRequest": {
+        "type": "object",
+        "required": [
+          "method"
+        ],
+        "properties": {
+          "method": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          },
+          "receiptUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "https URL, required when method is BANK_TRANSFER"
+          }
+        }
+      },
+      "CreateContributionResponse": {
+        "type": "object",
+        "required": [
+          "contribution"
+        ],
+        "properties": {
+          "contribution": {
+            "$ref": "#/components/schemas/Contribution"
+          },
+          "checkoutUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Only for CHAPA and TELEBIRR"
+          }
+        }
+      },
+      "Contribution": {
+        "type": "object",
+        "required": [
+          "id",
+          "cycleId",
+          "membershipId",
+          "amountETB",
+          "penaltyETB",
+          "method",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$",
+            "example": "65a1b2c3d4e5f60718293a4b"
+          },
+          "cycleId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$",
+            "example": "65a1b2c3d4e5f60718293a4b"
+          },
+          "membershipId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$",
+            "example": "65a1b2c3d4e5f60718293a4b"
+          },
+          "amountETB": {
+            "type": "number"
+          },
+          "penaltyETB": {
+            "type": "number"
+          },
+          "method": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "VERIFIED",
+              "REJECTED"
+            ]
+          },
+          "providerRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "receiptUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "VerifyReceiptRequest": {
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "REJECT"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500,
+            "description": "Required when decision is REJECT"
+          }
+        }
+      },
+      "Progress": {
+        "type": "object",
+        "required": [
+          "cycleId",
+          "cycleStatus",
+          "required",
+          "verified",
+          "pending",
+          "missing",
+          "complete"
+        ],
+        "properties": {
+          "cycleId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$",
+            "example": "65a1b2c3d4e5f60718293a4b"
+          },
+          "cycleStatus": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "READY_FOR_DRAW",
+              "DRAWN",
+              "CLOSED"
+            ]
+          },
+          "required": {
+            "type": "integer"
+          },
+          "verified": {
+            "type": "integer"
+          },
+          "pending": {
+            "type": "integer"
+          },
+          "missing": {
+            "type": "integer"
+          },
+          "complete": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LedgerEntry": {
+        "type": "object",
+        "required": [
+          "id",
+          "groupId",
+          "cycleId",
+          "entryType",
+          "amountETB",
+          "referenceId",
+          "recordedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$",
+            "example": "65a1b2c3d4e5f60718293a4b"
+          },
+          "groupId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$",
+            "example": "65a1b2c3d4e5f60718293a4b"
+          },
+          "cycleId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$",
+            "example": "65a1b2c3d4e5f60718293a4b"
+          },
+          "entryType": {
+            "$ref": "#/components/schemas/EntryType"
+          },
+          "amountETB": {
+            "type": "number"
+          },
+          "referenceId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$",
+            "example": "65a1b2c3d4e5f60718293a4b"
+          },
+          "correctionOf": {
+            "type": "string",
+            "nullable": true
+          },
+          "recordedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "LedgerResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "pagination",
+          "summary"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LedgerEntry"
+            }
+          },
+          "pagination": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer"
+              },
+              "limit": {
+                "type": "integer"
+              },
+              "total": {
+                "type": "integer"
+              },
+              "totalPages": {
+                "type": "integer"
+              }
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "totalsByType": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "netBalanceETB": {
+                "type": "number",
+                "description": "contributions + penalties + corrections - payouts"
+              }
+            }
+          }
+        }
+      },
+      "ReconciliationResponse": {
+        "type": "object",
+        "required": [
+          "transactions",
+          "webhookLogs",
+          "retryPendingPayouts",
+          "summary"
+        ],
+        "properties": {
+          "transactions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "reference": {
+                  "type": "string"
+                },
+                "provider": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "CONTRIBUTION"
+                  ]
+                },
+                "amountEtb": {
+                  "type": "number"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "SUCCESS",
+                    "PENDING",
+                    "FAILED"
+                  ]
+                },
+                "groupName": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "webhookLogs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "provider": {
+                  "type": "string"
+                },
+                "eventType": {
+                  "type": "string"
+                },
+                "reference": {
+                  "type": "string"
+                },
+                "httpStatus": {
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "DELIVERED",
+                    "FAILED"
+                  ]
+                },
+                "attempts": {
+                  "type": "integer"
+                },
+                "receivedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "retryPendingPayouts": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Supplied by the payouts module"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "pendingGatewayPayments": {
+                "type": "integer"
+              },
+              "failedWebhooks": {
+                "type": "integer"
+              },
+              "retryPendingPayouts": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
