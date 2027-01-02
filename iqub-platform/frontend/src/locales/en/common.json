@@ -1,1 +1,168 @@
-{}
+{
+  "app": {
+    "title": "Digital Ethiopian Iqub",
+    "subtitle": "Mobile-first rotating savings platform (ETB)",
+    "language": "Language"
+  },
+  "nav": {
+    "home": "Home",
+    "login": "OTP Login",
+    "kyc": "KYC Verification",
+    "member": "Member (Abal)",
+    "groupAdmin": "Group Admin (Sebsabi / Tsehafi)",
+    "logout": "Log out"
+  },
+  "actions": {
+    "continue": "Continue",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "loading": "Working...",
+    "submit": "Submit",
+    "back": "Back"
+  },
+  "states": {
+    "loading": "Loading...",
+    "emptyTitle": "Nothing here yet",
+    "emptyDescription": "Data will appear once connected to the backend API.",
+    "errorTitle": "Something went wrong",
+    "errorDescription": "Please check your connection and try again."
+  },
+  "home": {
+    "title": "Welcome to Digital Ethiopian Iqub",
+    "description": "Manage your traditional Ethiopian Iqub savings groups securely in ETB from your mobile browser.",
+    "signInCta": "Sign in with Phone OTP",
+    "kycCta": "Complete KYC Verification",
+    "dashboardCta": "Go to Member Dashboard",
+    "stepsTitle": "How onboarding works",
+    "step1": "1. Enter your Ethiopian mobile number to request an SMS OTP code.",
+    "step2": "2. Verify the 6-digit code to start an authenticated session.",
+    "step3": "3. Submit your National or Fayda ID for KYC verification before joining groups."
+  },
+  "member": {
+    "title": "Member Dashboard (Abal)",
+    "subtitle": "Your personal Iqub overview will appear here in HW3.",
+    "kycRequiredTitle": "KYC verification required",
+    "kycRequiredDescription": "You must complete identity verification before joining Iqub groups or receiving cycle payouts.",
+    "kycAction": "Go to KYC Verification",
+    "placeholderTitle": "Member features coming in HW3",
+    "placeholderDescription": "My Iqubs, invite-code join, Quick Pay, read-only ledger, and Live Draw Room are assigned to task HW3."
+  },
+  "groupAdmin": {
+    "title": "Group Management Dashboard (Sebsabi / Tsehafi)",
+    "subtitle": "Group administration tools will appear here in HW4.",
+    "placeholderTitle": "Group admin features coming in HW4",
+    "placeholderDescription": "Group Builder, member approval queue, receipt verification, and Draw Control Center are assigned to task HW4.",
+    "accessDeniedTitle": "Access restricted",
+    "accessDeniedDescription": "This view is only available to Group Leaders (Sebsabi) and Treasurers (Tsehafi)."
+  },
+  "auth": {
+    "loginTitle": "Sign in with Phone Number",
+    "loginSubtitle": "Enter your Ethiopian mobile number to receive a one-time verification code via SMS.",
+    "phoneLabel": "Ethiopian Mobile Number",
+    "phonePlaceholder": "911 000 001 or 0911 000 001",
+    "phoneHint": "We automatically format your number with +251.",
+    "requestOtp": "Send Verification Code",
+    "requestingOtp": "Sending code...",
+    "otpSentSuccess": "Verification code sent. Please check your SMS messages.",
+    "sessionExpiredNotice": "Your session has expired. Please sign in again.",
+    "otpTitle": "Verify Phone Number",
+    "otpSubtitle": "Enter the 6-digit code sent to",
+    "otpInputLabel": "6-digit verification code",
+    "otpDigitLabel": "OTP digit",
+    "verifyOtp": "Verify & Continue",
+    "verifyingOtp": "Verifying...",
+    "resendCode": "Resend code",
+    "resendIn": "Resend code in",
+    "seconds": "s",
+    "resendingCode": "Sending new code...",
+    "resendSuccess": "A new verification code has been sent.",
+    "changePhone": "Change phone number",
+    "verifiedSuccess": "Phone number verified. Redirecting...",
+    "contractNotice": "Connects to backend POST /api/v1/auth/otp/request and POST /api/v1/auth/otp/verify.",
+    "errors": {
+      "phoneRequired": "Please enter your Ethiopian mobile phone number.",
+      "phoneInvalid": "Enter a valid Ethiopian mobile number starting with +251 9 or +251 7 (9 digits after +251).",
+      "otpRequired": "Please enter the 6-digit verification code.",
+      "otpIncomplete": "Enter all 6 digits of your verification code.",
+      "otpInvalid": "The verification code is incorrect. Please check and try again.",
+      "otpExpired": "This verification code has expired. Request a new code.",
+      "rateLimited": "Too many attempts. Please wait before trying again.",
+      "endpointUnavailable": "Authentication service endpoint is not available yet on the backend server (/api/v1/auth/*).",
+      "requestFailed": "Unable to send verification code. Please try again.",
+      "verifyFailed": "Unable to verify code. Please try again.",
+      "networkError": "Network error. Please check your connection and backend server availability.",
+      "timeout": "Request timed out. Please try again."
+    }
+  },
+  "kyc": {
+    "title": "Identity Verification (KYC)",
+    "subtitle": "Verify your Ethiopian National ID or Fayda ID to join Iqub groups and receive payouts.",
+    "instructionsTitle": "Before you upload",
+    "instructions": [
+      "Upload a clear photo or PDF of your valid Ethiopian National ID or Fayda ID.",
+      "Accepted formats: JPG, PNG, or PDF (maximum 5 MB — provisional pending backend contract).",
+      "Your documents are transmitted securely to backend /api/v1/auth/kyc and are never stored in browser storage."
+    ],
+    "fullNameLabel": "Full Legal Name",
+    "fullNamePlaceholder": "Abebe Kebede",
+    "docTypeLabel": "Identity Document Type",
+    "idNumberLabel": "National / Fayda ID Number",
+    "idNumberPlaceholder": "Enter your ID number",
+    "docFileLabel": "ID Document File",
+    "chooseFile": "Select ID document",
+    "replaceFile": "Replace document",
+    "removeFile": "Remove",
+    "previewTitle": "Selected document preview",
+    "pdfPreviewLabel": "PDF document ready for upload",
+    "dropHint": "JPG, PNG, or PDF up to 5 MB",
+    "submitKyc": "Submit for Verification",
+    "submittingKyc": "Submitting documents...",
+    "submittedSuccess": "Your KYC documents have been submitted for review.",
+    "resubmitButton": "Update & Resubmit Documents",
+    "goToDashboard": "Continue to Member Dashboard",
+    "statusLabel": "Current KYC Status",
+    "authRequiredNotice": "Please sign in via phone OTP before submitting KYC documents.",
+    "docTypes": {
+      "fayda": "Fayda Digital ID",
+      "national": "Ethiopian National / Kebele ID"
+    },
+    "statuses": {
+      "NONE": {
+        "badge": "NONE",
+        "title": "Not Submitted Yet",
+        "description": "Submit your National ID or Fayda ID below so platform administrators can verify your identity."
+      },
+      "PENDING": {
+        "badge": "PENDING",
+        "title": "Verification Under Review",
+        "description": "Your submitted identity documents are awaiting review by a platform administrator. You will be notified once verified."
+      },
+      "VERIFIED": {
+        "badge": "VERIFIED",
+        "title": "Identity Verified",
+        "description": "Your KYC verification is complete. You can now join Iqub groups and receive cycle payouts."
+      },
+      "REJECTED": {
+        "badge": "REJECTED",
+        "title": "Verification Needs Correction",
+        "description": "Your previous KYC submission was rejected. Review the reason below and upload a clearer document.",
+        "reasonLabel": "Rejection Reason"
+      }
+    },
+    "errors": {
+      "fullNameRequired": "Please enter your full legal name as shown on your ID.",
+      "idNumberRequired": "Please enter your National or Fayda ID number.",
+      "fileRequired": "Please select an identity document file to upload.",
+      "fileType": "Unsupported file type. Upload a JPG, PNG, or PDF file.",
+      "fileSize": "File is too large. Maximum allowed size is 5 MB.",
+      "endpointUnavailable": "KYC submission endpoint is not available yet on the backend server (/api/v1/auth/kyc).",
+      "unauthorized": "Your session is missing or expired. Please sign in again via phone OTP.",
+      "submitFailed": "Unable to submit KYC documents. Please try again."
+    }
+  },
+  "roles": {
+    "MEMBER": "Member (Abal)",
+    "GROUP_LEADER": "Leader (Sebsabi)",
+    "GROUP_TREASURER": "Treasurer (Tsehafi)"
+  }
+}
